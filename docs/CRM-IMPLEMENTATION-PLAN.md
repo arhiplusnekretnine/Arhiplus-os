@@ -1,7 +1,7 @@
 # Arhiplus OS — CRM Implementation Plan
 
 ## Stage A: Standard CRM proof-of-fit
-Use official Frappe CRM local Docker development instructions for an isolated pilot. The official guide currently documents the development URL as http://crm.localhost:8000/crm and warns to change the default development password. Never expose this development setup publicly. See https://docs.frappe.io/crm/introduction/installation.
+Run `bash scripts/setup-crm-dev.sh`. It downloads the official Frappe CRM development Docker Compose and initialization files from the upstream repository, validates the Compose configuration, and starts the isolated local pilot. The official guide currently documents the development URL as http://crm.localhost:8000/crm and warns to change the default development password. Never expose this development setup publicly. See https://docs.frappe.io/crm/introduction/installation.
 
 ## Stage B: Configure roles
 Create fictional accounts:
