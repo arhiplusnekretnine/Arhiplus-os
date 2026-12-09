@@ -35,7 +35,15 @@ Start with the CRM only. Do not start CRM, OCR archive, automation, and other se
 
 Activepieces' documented full Docker Compose deployment calls for at least 2 vCPU and 4 GB RAM; Paperless-ngx OCR can also be CPU- and storage-intensive. Check available RAM, CPU, and disk space before adding later services.
 
-## 4. CRM evaluation
+## 4. Start the central Arhiplus dashboard
+From the repository root in WSL/Linux:
+\`\`\`bash
+docker compose up -d homepage
+docker compose ps
+\`\`\`
+Open \`http://localhost:3000\`. The dashboard is bound to loopback only. It is a navigation page, not a login system for the linked applications. Full details: [Local dashboard](LOCAL-DASHBOARD.md).
+
+## 5. CRM evaluation
 Use the official Frappe CRM Docker development instructions:
 https://docs.frappe.io/crm/introduction/installation
 
@@ -50,7 +58,7 @@ It also documents demo credentials for the development setup. Treat those creden
 - Change/remove demo credentials before any shared test.
 - Never use demo credentials in production.
 
-## 5. First fictional-data test
+## 6. First fictional-data test
 Create only fictional records:
 - Lead: Test Kupac, +387600000001, source Website.
 - Requirement: fictional apartment, Mostar, 60–75 m², budget 150,000 KM.
@@ -60,7 +68,7 @@ Create only fictional records:
 
 Do not use a real person's name, phone, email, property, contract, identity document, or financial information.
 
-## 6. Stop conditions
+## 7. Stop conditions
 Stop before entering real data if:
 - The repository is still public.
 - Docker ports are reachable from an untrusted network.
@@ -68,5 +76,5 @@ Stop before entering real data if:
 - Backups and restore are not demonstrated.
 - No approved production host, access method, privacy/retention process, and local legal/AML review exist.
 
-## 7. Production is a separate project step
+## 8. Production is a separate project step
 A workstation pilot is not a 24/7 business system. For production, approve a Linux VPS, budget, domain, data region, secure access gateway, backup destination, monitoring, and maintenance owner first.
