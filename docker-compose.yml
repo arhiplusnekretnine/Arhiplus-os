@@ -1,0 +1,13 @@
+# Local pilot only. The dashboard is bound to loopback and is not public.
+# Do not use this file as a production deployment configuration.
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: arhiplus-homepage
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: localhost:3000,127.0.0.1:3000
+    volumes:
+      - ./config/homepage:/app/config
