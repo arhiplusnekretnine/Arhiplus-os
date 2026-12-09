@@ -42,6 +42,18 @@ Foundation and delivery plan are committed. The project is in the **local pilot 
 - [Acceptance tests](docs/ACCEPTANCE-TESTS.md)
 - [Windows local pilot setup](docs/LOCAL-SETUP-WINDOWS.md)
 - [Local dashboard](docs/LOCAL-DASHBOARD.md)
+- [Functional module specifications](docs/MODULES.md)
+- [CRM field mapping](docs/CRM-FIELD-MAPPING.md)
+- [CRM implementation plan](docs/CRM-IMPLEMENTATION-PLAN.md)
+- [Document taxonomy](docs/DOCUMENT-TAXONOMY.md)
+- [Role matrix](docs/ROLE-MATRIX.md)
+- [Workflow catalog](docs/WORKFLOW-CATALOG.md)
+- [AI prompt templates](docs/AI-PROMPTS.md)
+- [Management reports](docs/REPORTS.md)
+- [Integration security](docs/INTEGRATION-SECURITY.md)
+- [Operations runbook](docs/OPERATIONS.md)
+- [Production go-live checklist](docs/GO-LIVE-CHECKLIST.md)
+- [Structured data schemas](schemas/)
 
 ## Important repository warning
 This repository is currently public until the owner changes its visibility. Keep it limited to generic source code and non-confidential documentation. Change it to **Private before adding any confidential material or connecting production systems**.
