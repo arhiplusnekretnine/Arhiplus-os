@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arhiplus.invalid/schemas/property.schema.json",
+  "title": "Arhiplus Property",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["internal_id", "property_type", "status", "verification"],
+  "properties": {
+    "internal_id": {"type": "string", "minLength": 1},
+    "listing_reference": {"type": "string"},
+    "property_type": {"enum": ["apartment", "house", "land", "business_premises", "garage", "other"]},
+    "status": {"enum": ["draft", "intake", "active", "reserved", "sold", "withdrawn", "archived"]},
+    "address": {"type": "object", "properties": {"street": {"type": "string"}, "locality": {"type": "string"}, "municipality": {"type": "string"}, "country": {"type": "string", "default": "BA"}}, "additionalProperties": false},
+    "cadastre": {"type": "object", "properties": {"cadastral_municipality": {"type": "string"}, "parcel_numbers": {"type": "array", "items": {"type": "string"}}, "land_registry_reference": {"type": "string"}, "cadastre_reference": {"type": "string"}}, "additionalProperties": false},
+    "areas": {"type": "array", "items": {"type": "object", "required": ["kind", "value", "unit", "source"], "properties": {"kind": {"enum": ["net", "gross", "usable", "land", "terrace", "balcony", "other"]}, "value": {"type": "number", "exclusiveMinimum": 0}, "unit": {"enum": ["m2"]}, "measurement_method": {"type": "string"}, "source": {"type": "string"}, "verified_at": {"type": "string", "format": "date"}}, "additionalProperties": false}},
+    "features": {"type": "object", "properties": {"rooms": {"type": "number", "minimum": 0}, "bedrooms": {"type": "integer", "minimum": 0}, "floor": {"type": ["integer", "string"]}, "total_floors": {"type": "integer", "minimum": 0}, "has_elevator": {"type": "boolean"}, "heating": {"type": "string"}, "parking": {"type": "string"}, "condition": {"type": "string"}, "construction_year": {"type": "integer", "minimum": 1800}, "utilities": {"type": "array", "items": {"type": "string"}}, "access": {"type": "string"}}, "additionalProperties": true},
+    "legal_status": {"type": "object", "properties": {"owner_statement": {"type": "string"}, "ownership_status": {"enum": ["unknown", "owner_stated", "document_supported", "independently_checked", "disputed"]}, "encumbrances": {"type": "string"}, "permit_status": {"type": "string"}, "evidence_document_ids": {"type": "array", "items": {"type": "string"}}, "reviewed_at": {"type": "string", "format": "date"}}, "additionalProperties": false},
+    "commercial": {"type": "object", "properties": {"asking_price": {"type": "number", "exclusiveMinimum": 0}, "currency": {"enum": ["BAM", "EUR"]}, "mandate_type": {"enum": ["ordinary", "exclusive"]}, "mandate_start": {"type": "string", "format": "date"}, "mandate_end": {"type": "string", "format": "date"}, "publication_approved": {"type": "boolean"}, "commission_policy_id": {"type": "string"}}, "additionalProperties": false},
+    "verification": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["field", "status"], "properties": {"field": {"type": "string"}, "status": {"enum": ["unverified", "owner_stated", "document_supported", "independently_checked", "disputed", "outdated"]}, "source": {"type": "string"}, "verified_by": {"type": "string"}, "verified_at": {"type": "string", "format": "date"}, "notes": {"type": "string"}}, "additionalProperties": false}},
+    "media": {"type": "array", "items": {"type": "object", "properties": {"file_ref": {"type": "string"}, "media_type": {"enum": ["photo", "video", "floorplan", "360", "other"]}, "is_original": {"type": "boolean"}, "rights_confirmed": {"type": "boolean"}, "publication_approved": {"type": "boolean"}}, "additionalProperties": false}},
+    "internal_notes": {"type": "string"}
+  }
+}
