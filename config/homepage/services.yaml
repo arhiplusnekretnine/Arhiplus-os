@@ -1,7 +1,7 @@
 - Poslovni sistemi:
     - CRM:
         icon: mdi-account-group
-        href: http://localhost:8000/crm
+        href: http://crm.localhost:8000/crm
         description: Klijenti, upiti, predmeti i prodajni proces
     - Arhiva dokumenata:
         icon: mdi-file-document-multiple
