@@ -19,6 +19,14 @@ No integration is considered available until its official API, permissions, term
 | Retrica | Listing distribution (as requested) | Not verified | Identify exact service/product and supported integration |
 | Existing Arhiplus app / Neon / S3 | Possible migration or integration | Explicitly out of scope | No access or migration without separate approval |
 
+## Local pilot deployment notes
+- Homepage: root `docker-compose.yml`, `http://localhost:3000`.
+- Paperless-ngx: `deploy/paperless/docker-compose.yml`, `http://localhost:8001`.
+- Activepieces Community: `deploy/activepieces/docker-compose.yml`, `http://localhost:8080`.
+- Frappe CRM development stack: fetched from the official upstream repository by `scripts/setup-crm-dev.sh`, `http://crm.localhost:8000/crm`.
+
+These are local pilot configurations, not deployed production services. The Activepieces worker uses `http://app` for its internal connection; its browser URL remains localhost. Activepieces requires outbound network access for approved connectors, while its database and Redis remain unpublished.
+
 ## Integration approval checklist
 For each connection, record:
 - Business owner and purpose.
