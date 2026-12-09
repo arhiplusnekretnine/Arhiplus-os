@@ -10,6 +10,8 @@ This roadmap defines deliverables and exit criteria. A phase is not complete mer
 - [ ] Change GitHub repository to Private before any confidential material is introduced.
 - [ ] Confirm the Windows PC has WSL2 and Docker Desktop available.
 - [x] Add a loopback-only Homepage dashboard configuration to the repository.
+- [x] Add a helper to download and start the official Frappe CRM local development stack.
+- [x] Add GitHub Actions validation for JSON schemas, YAML, shell syntax and Docker Compose configuration.
 - [x] Add Paperless-ngx and Activepieces local Docker Compose configurations with private environment templates.
 - [x] Add local secret generation, start, status and stop scripts.
 - [x] Define property, buyer, viewing, offer, handover and bureau-project schemas plus workflow and role specifications.
