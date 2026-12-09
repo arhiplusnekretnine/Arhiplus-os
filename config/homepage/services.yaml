@@ -1,0 +1,17 @@
+- Poslovni sistemi:
+    - CRM:
+        icon: mdi-account-group
+        href: http://localhost:8000/crm
+        description: Klijenti, upiti, predmeti i prodajni proces
+    - Arhiva dokumenata:
+        icon: mdi-file-document-multiple
+        href: http://localhost:8001
+        description: Dokumenti i OCR — uključuje se u kasnijoj fazi
+    - Automatizacije:
+        icon: mdi-workflow
+        href: http://localhost:8080
+        description: Automatizacija procesa — uključuje se u kasnijoj fazi
+    - Projektni biro:
+        icon: mdi-office-building
+        href: https://arhiplusnekretnine.com
+        description: Modul projektnog biroa — planiran
