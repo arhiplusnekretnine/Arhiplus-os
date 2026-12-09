@@ -57,4 +57,4 @@ volumes:
 
 networks:
   activepieces:
-    internal: true
+    driver: bridge
