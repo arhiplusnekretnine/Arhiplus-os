@@ -25,7 +25,8 @@ This roadmap defines deliverables and exit criteria. A phase is not complete mer
 **Exit:** a complete fictional enquiry-to-client workflow with no permission leakage.
 
 ## Phase 2 — Document management
-- [ ] Deploy Paperless-ngx separately.
+- [x] Add an isolated Paperless-ngx PostgreSQL/Valkey Docker Compose pilot (localhost-only).
+- [ ] Deploy Paperless-ngx separately on the workstation.
 - [ ] Test OCR using synthetic/sample documents with no real personal data.
 - [ ] Evaluate Bosnian/Croatian/Serbian Latin recognition.
 - [ ] Define document types, tags, retention, naming, and access rules.
@@ -35,7 +36,8 @@ This roadmap defines deliverables and exit criteria. A phase is not complete mer
 **Exit:** staff can retrieve a document by full text and metadata; original files remain preserved.
 
 ## Phase 3 — Automation
-- [ ] Deploy Activepieces Community with PostgreSQL and Redis.
+- [x] Add an isolated Activepieces Community Docker Compose pilot with PostgreSQL and Redis (localhost-only).
+- [ ] Deploy Activepieces Community on the workstation.
 - [ ] Connect only test accounts and test endpoints.
 - [ ] Implement lead-to-follow-up automation with duplicate prevention.
 - [ ] Add failure queue, retry policy, logging, and a global kill switch.
@@ -44,7 +46,9 @@ This roadmap defines deliverables and exit criteria. A phase is not complete mer
 **Exit:** reliable, observable, reversible automation; no unsupervised external commitments.
 
 ## Phase 4 — Arhiplus-specific workflows
-- [ ] Property intake and verified-facts register.
+- [x] Define property, buyer requirement, viewing, offer, handover and bureau-project JSON schemas.
+- [x] Specify agency and bureau workflows, roles, document taxonomy, AI controls and report templates.
+- [ ] Implement property intake and verified-facts register in the selected CRM/custom module.
 - [ ] Buyer requirement capture and exact/partial matching.
 - [ ] Viewing request and manual confirmation workflow.
 - [ ] Offers, counteroffers, and negotiation history.
