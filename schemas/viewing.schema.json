@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arhiplus.invalid/schemas/viewing.schema.json",
+  "title": "Arhiplus Viewing",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["viewing_id", "property_ref", "contact_ref", "status"],
+  "properties": {
+    "viewing_id": {"type": "string"},
+    "property_ref": {"type": "string"},
+    "contact_ref": {"type": "string"},
+    "assigned_agent": {"type": "string"},
+    "requested_slots": {"type": "array", "items": {"type": "string", "format": "date-time"}},
+    "confirmed_slot": {"type": ["string", "null"], "format": "date-time"},
+    "status": {"enum": ["requested", "confirmed_by_agent", "declined", "alternative_proposed", "completed", "cancelled"]},
+    "confirmation_by": {"type": "string"},
+    "attendees": {"type": "array", "items": {"type": "string"}},
+    "feedback": {"type": "string"},
+    "objections": {"type": "array", "items": {"type": "string"}},
+    "next_action": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}
