@@ -1,34 +1,59 @@
-# Arhiplus OS — Initial Architecture
+# Arhiplus OS — Architecture
 
-## Direction
-Use a modular, integration-first architecture. A lightweight central home page should provide one entry point to the selected systems; it should not duplicate their core functionality.
+## Architecture direction
+Use a modular, integration-first design. A central start page gives staff one entry point, while each mature application remains responsible for its own core functions. Do not build a bespoke CRM, document archive, OCR engine, or automation platform unless a proven gap remains after evaluation.
 
-## Candidate building blocks (evaluation required)
-- CRM: evaluate Frappe CRM as the primary customer and sales workflow system.
-- Document management: evaluate Paperless-ngx for searchable document storage and OCR.
-- Automation: evaluate Activepieces Community for event-driven workflows.
-- PDF utilities: evaluate Stirling-PDF when document operations are needed.
-- Social publishing and messaging: evaluate Postiz and Chatwoot only after confirming channel support, API access, licensing, and hosting requirements.
+## Selected pilot stack
+| Capability | Pilot choice | Responsibility |
+|---|---|---|
+| CRM | Frappe CRM | Leads, contacts, sales activities, pipeline, follow-up |
+| Document archive | Paperless-ngx (phase 2) | Original files, OCR, tags, searchable archive |
+| Automation | Activepieces Community (phase 3) | Approved event-driven workflows |
+| Start page | Homepage | Internal navigation and service links |
+| Arhiplus-specific layer | Not yet built | Only approved cross-system data mapping and missing workflows |
 
-These are candidates, not final selections. Confirm current releases, licensing, security posture, resource requirements, and integration capability before deployment.
+Selections beyond the first CRM proof-of-fit remain conditional on testing and licensing review. See [technical decisions](DECISIONS.md).
 
-## Deployment principles
-- Prefer Docker-based deployment on a supported Linux host; compare local Windows/WSL2 development with production hosting before choosing.
-- Separate development, test, and production environments.
-- Use documented backups for databases, files, and configuration.
-- Keep secrets in environment variables or a secret manager, never in Git.
-- Integrate systems through documented APIs and webhooks where available.
+## Deployment topology
+### Pilot
+Windows workstation with WSL2 and Docker Desktop. Run isolated evaluation instances with fictional data, local-only access, and no production credentials. Frappe's documented development Docker setup is for evaluation, not production.
 
-## Data boundaries
-- Shared entities: people/organizations, staff, tasks, documents, and audit events.
-- Real-estate domain: properties, mandates, buyer requirements, viewings, offers, transactions, and owner reports.
-- Project-bureau domain: projects, phases, deliverables, consultants, reviews, and project costs.
-- Define the system of record for each entity before implementing synchronization.
+### Production (later)
+Dedicated Linux VPS after approval. Use pinned stable images, TLS, firewall, VPN or authenticated reverse proxy, least-privilege accounts, monitoring, encrypted off-host backups, and tested restore. Do not expose internal services or databases directly to the public internet.
 
-## Decisions still open
-- Hosting location and budget.
-- Primary CRM choice after hands-on evaluation.
-- Identity and single-sign-on approach.
-- Document storage location and retention policy.
-- Exact integration scope for portals, email, WhatsApp, and social channels.
-- Applicable privacy, AML/KYC, and retention requirements reviewed with qualified local advisers.
+## Application boundaries
+- Frappe CRM owns lead/contact/pipeline records during the pilot.
+- Paperless-ngx owns original document binaries and OCR derivatives if adopted.
+- Activepieces owns workflow definitions and execution history.
+- Homepage owns navigation configuration only.
+- A future Arhiplus integration layer may map stable IDs and approved events. It must not become a second source of truth.
+
+## Data domains
+- Shared: people, organizations, staff, tasks, documents, communications, audit events.
+- Real estate: properties, mandates, buyer requirements, viewings, offers, transactions, owner reports.
+- Project bureau: projects, phases, deliverables, consultants, reviews, costs, approvals.
+
+Every material property fact must have a source, verification date, responsible person, and verification status. Marketing uses only approved facts.
+
+## Integration approach
+Use documented APIs, webhooks, and supported connectors. Each integration must have an owner, purpose, permission scope, cost, rate-limit handling, duplicate prevention, logging, rollback, and human approval points. No scraping or unofficial portal automation is assumed.
+
+## Security and AI boundaries
+- No public self-registration.
+- Separate staff accounts and least privilege.
+- No real client data or secrets in Git.
+- OCR/AI document links are suggestions until staff confirm.
+- AI labels verified facts, suggestions, assumptions, and missing information.
+- Human approval required for legal documents/statements, paid ads, sensitive owner reports, viewings, pricing, offers, negotiations, signatures, and financial commitments.
+- AI never signs, spends, or makes binding commitments.
+
+## Deferred decisions
+- Production VPS provider, budget, and data region.
+- Domain and access gateway.
+- Identity/SSO.
+- Document retention and backup policy.
+- Portal, email, WhatsApp, and social API access.
+- Final project-bureau system of record.
+- Local privacy, AML/KYC, and records-retention requirements.
+
+These are deliberately deferred until the pilot provides evidence and the owner approves the costs and access.
