@@ -1,0 +1,56 @@
+name: Validate Arhiplus OS configuration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validation tools
+        run: python -m pip install --disable-pip-version-check jsonschema PyYAML
+
+      - name: Validate JSON schemas
+        run: python tests/validate_schemas.py
+
+      - name: Validate YAML syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import yaml
+          files = list(Path(".").rglob("*.yml")) + list(Path(".").rglob("*.yaml"))
+          files = [p for p in files if ".git" not in p.parts]
+          for path in files:
+              yaml.safe_load(path.read_text(encoding="utf-8"))
+              print(f"OK YAML: {path}")
+          PY
+
+      - name: Validate shell syntax
+        run: |
+          for file in scripts/*.sh; do
+            bash -n "$file"
+            echo "OK shell: $file"
+          done
+
+      - name: Validate Docker Compose configurations
+        run: |
+          docker compose config --quiet
+          cp deploy/paperless/.env.example deploy/paperless/.env
+          (cd deploy/paperless && docker compose config --quiet)
+          cp deploy/activepieces/.env.example deploy/activepieces/.env
+          (cd deploy/activepieces && docker compose config --quiet)
