@@ -1,0 +1,7 @@
+title: Arhiplus OS
+description: Centralno radno okruženje Arhiplus d.o.o. Mostar
+startUrl: http://localhost:3000
+theme: dark
+color: slate
+headerStyle: clean
+hideVersion: true
