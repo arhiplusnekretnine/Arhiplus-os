@@ -4,7 +4,7 @@
 1. Start Docker Desktop and WSL2.
 2. From repository root, run `bash scripts/generate-local-secrets.sh` once. It refuses to overwrite existing .env files.
 3. Run `bash scripts/start-pilot.sh` to validate and start Homepage, Paperless-ngx and Activepieces.
-4. Start CRM separately using the current official Frappe CRM local development guide.
+4. Run `bash scripts/setup-crm-dev.sh` to download and start the official Frappe CRM development stack.
 5. Run `bash scripts/status-pilot.sh` and inspect logs for any unhealthy service.
 6. Keep all services local-only. On low-resource hardware, start fewer services at a time.
 
@@ -20,7 +20,7 @@ Run `docker compose down` in each module directory. This stops containers but re
 
 ## Health checks
 - Homepage: open http://localhost:3000.
-- CRM: open the URL from the current official Frappe CRM setup guide.
+- CRM: open http://crm.localhost:8000/crm after its containers finish initialization.
 - Paperless: open http://localhost:8001.
 - Activepieces: run `curl http://localhost:8080/api/v1/health`.
 
