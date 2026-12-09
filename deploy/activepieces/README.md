@@ -14,7 +14,7 @@ curl http://localhost:8080/api/v1/health
 ```
 Open http://localhost:8080.
 
-The official self-host guide requires Docker Compose v2 and at least 2 vCPU / 4 GB RAM. This pilot uses a separate PostgreSQL and Redis service. Back up the database volumes and the .env encryption/JWT secrets; the secrets are required to recover encrypted connections.
+The official self-host guide requires Docker Compose v2 and at least 2 vCPU / 4 GB RAM. It requires valid AP_ENCRYPTION_KEY, AP_JWT_SECRET, PostgreSQL connection settings, and Redis settings. The worker uses the internal service URL http://app; the browser-facing URL remains http://localhost:8080. This pilot uses a separate PostgreSQL and Redis service. Back up the database volumes and the .env encryption/JWT secrets; the secrets are required to recover encrypted connections.
 
 ## First workflow (test only)
 1. Trigger: a new fictional lead is created in the CRM.
