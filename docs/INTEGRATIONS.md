@@ -5,9 +5,9 @@ No integration is considered available until its official API, permissions, term
 | System/channel | Intended purpose | Current status | Gate / notes |
 |---|---|---|---|
 | Frappe CRM | Leads, contacts, pipeline, activities | Selected for proof-of-fit | Test API, permissions, backup, restore |
-| Paperless-ngx | Document archive and OCR | Planned evaluation | OCR quality and access control test |
-| Activepieces Community | Workflow automation | Planned evaluation | Community-license scope; durable Postgres/Redis setup |
-| Homepage | Central navigation | Planned | Internal access only; not an auth boundary |
+| Paperless-ngx | Document archive and OCR | Local Docker pilot configured | OCR quality, admin setup, permissions and restore test |
+| Activepieces Community | Workflow automation | Local Docker pilot configured | Community-license scope; current upstream image, Postgres/Redis, outbound integrations, secrets and restore test |
+| Homepage | Central navigation | Local Docker configuration committed | Loopback-only; not an auth boundary |
 | Email | Enquiry intake and approved messages | Not connected | Choose provider/mailbox and test OAuth/IMAP/SMTP/API |
 | WhatsApp | Enquiries and client communications | Not connected | Verify WhatsApp Business eligibility, provider, templates, and charges |
 | Facebook / Instagram | Enquiries and publishing | Not connected | Verify business ownership, app permissions, review, and account security |
