@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arhiplus.invalid/schemas/offer-event.schema.json",
+  "title": "Arhiplus Offer Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "case_ref", "event_type", "created_at", "created_by"],
+  "properties": {
+    "event_id": {"type": "string"},
+    "case_ref": {"type": "string"},
+    "event_type": {"enum": ["offer", "counteroffer", "withdrawal", "acceptance_recorded", "rejection_recorded", "expiry", "condition_change", "note"]},
+    "amount": {"type": "number", "minimum": 0},
+    "currency": {"enum": ["BAM", "EUR"]},
+    "party_role": {"enum": ["buyer", "seller", "agent", "other"]},
+    "conditions": {"type": "array", "items": {"type": "string"}},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "status": {"enum": ["draft", "submitted", "under_review", "withdrawn", "accepted_subject_to_contract", "rejected", "expired", "superseded"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "created_by": {"type": "string"},
+    "approved_by": {"type": "string"},
+    "supporting_document_refs": {"type": "array", "items": {"type": "string"}}
+  }
+}
