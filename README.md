@@ -41,6 +41,7 @@ Foundation and delivery plan are committed. The project is in the **local pilot 
 - [Operating model](docs/OPERATING-MODEL.md)
 - [Acceptance tests](docs/ACCEPTANCE-TESTS.md)
 - [Windows local pilot setup](docs/LOCAL-SETUP-WINDOWS.md)
+- [Local dashboard](docs/LOCAL-DASHBOARD.md)
 
 ## Important repository warning
 This repository is currently public until the owner changes its visibility. Keep it limited to generic source code and non-confidential documentation. Change it to **Private before adding any confidential material or connecting production systems**.
