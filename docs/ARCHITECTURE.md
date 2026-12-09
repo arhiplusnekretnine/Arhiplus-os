@@ -14,6 +14,15 @@ Use a modular, integration-first design. A central start page gives staff one en
 
 Selections beyond the first CRM proof-of-fit remain conditional on testing and licensing review. See [technical decisions](DECISIONS.md).
 
+## Prepared local pilot assets
+- Root Homepage Compose and configuration, bound to loopback.
+- Paperless-ngx Compose with PostgreSQL and Valkey, isolated internal network, local-only web port.
+- Activepieces Community Compose with PostgreSQL/pgvector and Redis, local-only web port and outbound connectivity for approved integrations.
+- Scripts to generate local secrets, start/status/stop the pilot, and fetch/start official Frappe CRM development files.
+- JSON Schemas for property, buyer requirement, viewing, offer event, handover, and bureau project.
+- Workflow, role, document, AI prompt, reporting, and go-live specifications.
+- GitHub Actions validation workflow. A workflow file being committed does not mean its checks have run; runtime validation remains outstanding.
+
 ## Deployment topology
 ### Pilot
 Windows workstation with WSL2 and Docker Desktop. Run isolated evaluation instances with fictional data, local-only access, and no production credentials. Frappe's documented development Docker setup is for evaluation, not production.
