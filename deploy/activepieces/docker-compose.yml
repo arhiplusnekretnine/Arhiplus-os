@@ -2,7 +2,7 @@
 # Copy .env.example to .env and generate unique secrets before starting.
 services:
   app:
-    image: ghcr.io/activepieces/activepieces:0.93.0
+    image: ghcr.io/activepieces/activepieces:0.94.0
     container_name: arhiplus-activepieces-app
     restart: unless-stopped
     ports:
@@ -18,7 +18,7 @@ services:
     networks: [activepieces]
 
   worker:
-    image: ghcr.io/activepieces/activepieces:0.93.0
+    image: ghcr.io/activepieces/activepieces:0.94.0
     container_name: arhiplus-activepieces-worker
     restart: unless-stopped
     depends_on:
@@ -26,6 +26,7 @@ services:
     env_file: .env
     environment:
       AP_CONTAINER_TYPE: WORKER
+    stop_grace_period: 705s
     volumes:
       - cache:/usr/src/app/cache
     networks: [activepieces]
