@@ -9,6 +9,8 @@ This roadmap defines deliverables and exit criteria. A phase is not complete mer
 - [x] Security and approval boundaries defined.
 - [ ] Change GitHub repository to Private before any confidential material is introduced.
 - [ ] Confirm the Windows PC has WSL2 and Docker Desktop available.
+- [x] Add a loopback-only Homepage dashboard configuration to the repository.
+- [ ] Start the dashboard on the Windows PC and confirm it loads.
 
 **Exit:** clean private repository, documented decisions, and repeatable local environment.
 
