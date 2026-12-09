@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arhiplus.invalid/schemas/buyer-requirement.schema.json",
+  "title": "Arhiplus Buyer Requirement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["requirement_id", "contact_ref", "status"],
+  "properties": {
+    "requirement_id": {"type": "string"},
+    "contact_ref": {"type": "string"},
+    "status": {"enum": ["active", "paused", "fulfilled", "closed"]},
+    "locations": {"type": "array", "items": {"type": "string"}},
+    "property_types": {"type": "array", "items": {"enum": ["apartment", "house", "land", "business_premises", "garage", "other"]}},
+    "budget_min": {"type": "number", "minimum": 0},
+    "budget_max": {"type": "number", "minimum": 0},
+    "currency": {"enum": ["BAM", "EUR"]},
+    "area_min_m2": {"type": "number", "minimum": 0},
+    "area_max_m2": {"type": "number", "minimum": 0},
+    "bedrooms_min": {"type": "integer", "minimum": 0},
+    "must_have": {"type": "array", "items": {"type": "string"}},
+    "nice_to_have": {"type": "array", "items": {"type": "string"}},
+    "excluded_features": {"type": "array", "items": {"type": "string"}},
+    "target_date": {"type": "string", "format": "date"},
+    "contact_preference": {"enum": ["phone", "email", "whatsapp", "any"]},
+    "consent_notes": {"type": "string"},
+    "assigned_agent": {"type": "string"},
+    "last_reviewed_at": {"type": "string", "format": "date"}
+  }
+}
