@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arhiplus.invalid/schemas/handover.schema.json",
+  "title": "Arhiplus Handover",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["handover_id", "case_ref", "status"],
+  "properties": {
+    "handover_id": {"type": "string"},
+    "case_ref": {"type": "string"},
+    "handover_date": {"type": "string", "format": "date"},
+    "status": {"enum": ["prepared", "pending_payment", "ready_for_handover", "completed", "disputed"]},
+    "payment_evidence_ref": {"type": "string"},
+    "commission_invoice_ref": {"type": "string"},
+    "commission_payment_status": {"enum": ["unknown", "not_due", "due", "part_paid", "paid", "disputed"]},
+    "keys_count": {"type": "integer", "minimum": 0},
+    "meter_readings": {"type": "array", "items": {"type": "object", "properties": {"utility": {"type": "string"}, "reading": {"type": "string"}, "meter_ref": {"type": "string"}}, "additionalProperties": false}},
+    "condition_notes": {"type": "string"},
+    "photo_refs": {"type": "array", "items": {"type": "string"}},
+    "seller_signature_ref": {"type": "string"},
+    "buyer_signature_ref": {"type": "string"},
+    "completed_by": {"type": "string"}
+  }
+}
