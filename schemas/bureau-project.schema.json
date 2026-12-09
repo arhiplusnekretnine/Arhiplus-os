@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arhiplus.invalid/schemas/bureau-project.schema.json",
+  "title": "Arhiplus Project Bureau Project",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_id", "client_ref", "project_type", "status"],
+  "properties": {
+    "project_id": {"type": "string"},
+    "client_ref": {"type": "string"},
+    "project_type": {"enum": ["architecture", "structural", "mechanical", "electrical", "survey", "supervision", "consulting", "legalization", "other"]},
+    "status": {"enum": ["lead", "offer", "contracted", "inputs", "concept", "design", "review", "approval", "supervision", "handover", "archived", "cancelled"]},
+    "project_name": {"type": "string"},
+    "site_location": {"type": "string"},
+    "cadastral_reference": {"type": "string"},
+    "scope": {"type": "string"},
+    "contract_ref": {"type": "string"},
+    "responsible_person": {"type": "string"},
+    "team_refs": {"type": "array", "items": {"type": "string"}},
+    "milestones": {"type": "array", "items": {"type": "object", "required": ["name", "status"], "properties": {"name": {"type": "string"}, "due_date": {"type": "string", "format": "date"}, "status": {"enum": ["not_started", "in_progress", "review", "approved", "blocked", "done"]}, "responsible": {"type": "string"}}, "additionalProperties": false}},
+    "deliverables": {"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}, "revision": {"type": "string"}, "file_ref": {"type": "string"}, "status": {"enum": ["draft", "issued_for_review", "approved", "superseded"]}}, "additionalProperties": false}},
+    "consultants": {"type": "array", "items": {"type": "string"}},
+    "budget": {"type": "number", "minimum": 0},
+    "currency": {"enum": ["BAM", "EUR"]},
+    "costs": {"type": "array", "items": {"type": "object", "properties": {"category": {"type": "string"}, "amount": {"type": "number", "minimum": 0}, "date": {"type": "string", "format": "date"}, "approved": {"type": "boolean"}}, "additionalProperties": false}},
+    "risks": {"type": "array", "items": {"type": "string"}},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}
