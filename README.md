@@ -6,7 +6,7 @@ The goal is one controlled workspace for the real-estate agency and project bure
 
 ## Current status
 
-Foundation and delivery plan are committed. The project is in the **local pilot preparation** stage. No production services have been deployed and no real client data should be entered.
+Foundation and delivery plan are committed. The project is in the **local pilot preparation** stage. Homepage, Paperless-ngx and Activepieces configurations, local lifecycle scripts, business schemas and workflow specifications are committed. No services have yet been started or runtime tests completed; no real client data should be entered.
 
 ## Agreed direction
 - Start locally on the Windows workstation through WSL2 and Docker Desktop.
