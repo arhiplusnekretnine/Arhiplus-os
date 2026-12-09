@@ -53,6 +53,7 @@ Foundation and delivery plan are committed. The project is in the **local pilot 
 - [Integration security](docs/INTEGRATION-SECURITY.md)
 - [Operations runbook](docs/OPERATIONS.md)
 - [Production go-live checklist](docs/GO-LIVE-CHECKLIST.md)
+- [Local pilot scripts](scripts/)
 - [Structured data schemas](schemas/)
 
 ## Important repository warning
