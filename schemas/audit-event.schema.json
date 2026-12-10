@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arhiplus.example/schemas/audit-event.schema.json",
+  "title": "Arhiplus Audit Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["audit_id", "occurred_at", "actor_id", "action", "record_type", "record_id", "result"],
+  "properties": {
+    "audit_id": {"type": "string", "minLength": 8},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "actor_id": {"type": "string", "minLength": 1},
+    "actor_role": {"type": ["string", "null"]},
+    "action": {"type": "string", "minLength": 2},
+    "record_type": {"type": "string", "minLength": 2},
+    "record_id": {"type": "string", "minLength": 1},
+    "result": {"enum": ["success", "denied", "failed"]},
+    "reason": {"type": ["string", "null"]},
+    "correlation_id": {"type": ["string", "null"]},
+    "source_ip_hash": {"type": ["string", "null"], "description": "If collected, store a privacy-reviewed hash rather than raw IP in ordinary business logs."}
+  }
+}
