@@ -6,13 +6,13 @@ This is the traceability register for capabilities requested for Arhiplus. A req
 
 | Capability | Target behaviour | Current status / gate |
 |---|---|---|
-| One internal entry point | Dashboard links to CRM, archive, automation, finance, bureau and management | Homepage configured as navigation only; not SSO |
+| One internal entry point | Dashboard links to CRM, archive, automation, finance and management | Homepage configured as navigation only; not SSO |
 | Public company website | Arhiplus brand, services, contact, property search/listings, enquiry capture | Specified; not built |
 | Internal staff system | Login, role-aware navigation, notifications, assigned work | Specified; no Arhiplus UI deployed |
 | Languages | Bosnian, Croatian, Serbian, English, German | Specified; translation/UI not implemented |
 | Appearance | Light/dark themes, responsive desktop/tablet/mobile | Specified; UI not implemented |
 | Staff directory | Employees, roles, teams, active status, permissions | Specified; role tests pending |
-| Global search | Search authorized contacts, properties, projects, documents and tasks | Specified; permission-filtered index not implemented |
+| Global search | Search authorized contacts, properties, documents and tasks | Specified; permission-filtered index not implemented |
 | Audit trail | Actor, action, timestamp, record and relevant before/after | Specified; cross-system audit not implemented |
 
 ## 2. Real-estate agency
@@ -53,7 +53,7 @@ Status: taxonomy and document metadata schema specified; Paperless pilot configu
 
 - Upload originals from phone/camera and preserve originals.
 - Batch rename, rotate, crop, resize, compress, watermark, create web/portal derivatives and thumbnails.
-- Organize media by property/project and room/angle sequence.
+- Organize media by property and room/angle sequence.
 - Draft descriptions, captions, alt text and short-form video scripts from approved facts.
 - Video workflow: trim, join, stabilize where supported, resize for channels, add approved logo/title/subtitles and rights-cleared audio, export channel variants.
 - Retouching must not conceal defects, alter room dimensions, invent views/amenities or misrepresent condition.
