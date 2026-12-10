@@ -1,5 +1,5 @@
 import "server-only";
-import { ConnectorError, type ConnectorHealth } from "./types";
+import { ConnectorError, type ConnectorHealth } from "./types.js";
 
 /**
  * Server-side Pedra API client.
