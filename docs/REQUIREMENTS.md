@@ -5,7 +5,6 @@ Create one controlled workspace for Arhiplus d.o.o. Mostar by integrating mature
 
 ## Business areas
 - Real-estate agency: leads, clients, property intake, listings, buyer requirements, viewings, offers, negotiations, sales, commissions, owner reporting, and deadlines.
-- Project bureau: clients, projects, contracts, design phases, deliverables, supervision, consultants, costs, approvals, and deadlines.
 - Shared capabilities: contacts, document archive, tasks, communication history, staff, reporting, permissions, and management dashboard.
 
 ## Required workflows
