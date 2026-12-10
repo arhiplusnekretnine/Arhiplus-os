@@ -24,6 +24,8 @@ The project is in **local pilot preparation**. Homepage, Paperless-ngx and Activ
 
 ## Visual preview
 
+A GitHub Pages deployment workflow is prepared for the public demo in `prototype/`. To publish it, set repository Settings → Pages → Build and deployment → Source to **GitHub Actions**. The published preview is public and uses fictional data only. It is not the production CRM.
+
 ![Arhiplus OS dashboard preview](docs/preview-dashboard.svg)
 
 [Open dashboard prototype](prototype/index.html) · [Open interactive CRM demo](prototype/crm-demo.html) · [Preview instructions](prototype/README.md)
