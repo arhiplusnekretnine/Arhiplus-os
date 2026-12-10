@@ -90,3 +90,5 @@ On the Windows PC, verify WSL2 and Docker Desktop, then run the isolated pilot d
 - [CRM PostgreSQL/Prisma model](database/README.md)
 - [Server-side connector adapters](integrations/adapters/README.md)
 - [Machine-readable connector registry](integrations/registry.yaml)
+
+- [Full local pilot startup](docs/FULL-PILOT-START.md) — one command for all local services.
