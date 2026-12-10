@@ -1,0 +1,13 @@
+{
+  "audit_id": "audit-test-0001",
+  "occurred_at": "2026-12-10T12:00:00Z",
+  "actor_id": "agent-test-01",
+  "actor_role": "agent",
+  "action": "lead.view",
+  "record_type": "lead",
+  "record_id": "lead-test-001",
+  "result": "success",
+  "reason": null,
+  "correlation_id": "corr-test-001",
+  "source_ip_hash": null
+}
