@@ -26,7 +26,7 @@ The project is in **local pilot preparation**. Homepage, Paperless-ngx and Activ
 
 ![Arhiplus OS dashboard preview](docs/preview-dashboard.svg)
 
-[Open interactive HTML prototype source](prototype/index.html) · [Preview instructions](prototype/README.md)
+[Open dashboard prototype](prototype/index.html) · [Open interactive CRM demo](prototype/crm-demo.html) · [Preview instructions](prototype/README.md)
 
 ## Non-negotiable safeguards
 - No public self-registration.
