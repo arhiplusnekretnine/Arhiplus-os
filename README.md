@@ -86,3 +86,7 @@ On the Windows PC, verify WSL2 and Docker Desktop, then run the isolated pilot d
 - [Registar konektora i status pristupa](docs/CONNECTOR-REGISTER.md)
 - [Integracijska arhitektura i priprema](docs/INTEGRATION-ADAPTERS.md)
 - [Stanje implementacije i blokade](docs/BUILD-STATUS.md)
+
+- [CRM PostgreSQL/Prisma model](database/README.md)
+- [Server-side connector adapters](integrations/adapters/README.md)
+- [Machine-readable connector registry](integrations/registry.yaml)
