@@ -3,12 +3,12 @@ Pregled 10.12.2026.
 
 ## Postoji
 - Specifikacije modula, CRM-a, uloga, sigurnosti, workflowa, integracija, backup/restore i go-live.
-- JSON Schema ugovori i sintetički fixtures.
+- JSON Schema ugovori i sintetički fixtures; validiran Prisma PostgreSQL model za 25+ CRM entiteta.
 - Lokalni pilot konfiguracije Homepage, Paperless-ngx i Activepieces.
 - Skripte za lokalne tajne, start/status/stop i Frappe CRM dev setup.
 - HTML dashboard i interaktivni CRM demo.
 - Globalno istraživanje portala, CRM platformi, medijskih servisa i standarda.
-- Registar konektora i adapter arhitektura.
+- Registar konektora, adapter arhitektura i server-side Pedra/Frappe REST klijenti (bez stvarnih kredencijala).
 
 ## Nije završeno / nije dokazano
 - Docker pilot nije pokrenut na korisnikovom računaru.
