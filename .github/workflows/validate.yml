@@ -28,6 +28,15 @@ jobs:
       - name: Validate JSON schemas
         run: python tests/validate_schemas.py
 
+      - name: Validate CRM database schema
+        run: DATABASE_URL="postgresql://test:test@localhost:5432/test" npx --yes prisma@6 validate --schema database/schema.prisma
+
+      - name: Type-check connector adapters
+        working-directory: integrations
+        run: |
+          npm install --package-lock=false --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+
       - name: Validate YAML syntax
         run: |
           python - <<'PY'
