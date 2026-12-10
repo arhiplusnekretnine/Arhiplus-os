@@ -59,7 +59,7 @@ tasks:[{naziv:"Nazvati novog kupca",zaduzen:"Tarik",rok:"2026-12-11",prioritet:"
 portals:[{nekretnina:"AR-026",kanal:"OLX.ba",status:"Objavljeno",eksterni:"DEMO-OLX-001"},{nekretnina:"AR-026",kanal:"Indomio",status:"Čeka odobrenje",eksterni:"Nije povezano"}],
 approvals:[{vrsta:"Objava oglasa",predmet:"AR-028 — Zemljište Kosor",trazi:"Tarik",status:"Na čekanju",datum:"2026-12-10"}]
 };
-try{const old=JSON.parse(localStorage.getItem("arhiplus-os-demo-v2"));if(old){Object.keys(old).forEach(k=>db[k]=old[k])}else Object.keys(seed).forEach(k=>db[k]=seed[k])}catch(e){Object.keys(seed).forEach(k=>db[k]=seed[k])}
+try{const old=JSON.parse(localStorage.getItem("arhiplus-os-demo-v2"));if(old){Object.keys(old).forEach(k=>db[k]=old[k])}else Object.keys(seed).forEach(k=>db[k]=seed[k])}catch(e){Object.keys(seed).forEach(k=>db[k]=seed[k])}Object.keys(db).forEach(k=>{db[k]=(db[k]||[]).map((r,i)=>({...r,id:r.id||("demo-"+k+"-"+i)}))});
 let current="dashboard",editId=null,mediaFiles=[];
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem("arhiplus-os-demo-v2",JSON.stringify(db));render()}
@@ -91,7 +91,7 @@ if(id==="settings")return '<div class="grid module-grid">'+[["Korisnici i uloge"
 return '<div class="panel"><b>'+m.name+'</b><p class="muted">'+m.desc+'</p></div>'}
 function render(){let m=defs.find(x=>x.id===current)||defs[0];$("pageTitle").textContent=m.name;$("crumb").textContent=m.name.toUpperCase();$("view").innerHTML=current==="dashboard"?dashboard():moduleView(current);nav()}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function openForm(id,idRow){editId=idRow||null;let r=idRow?(db[id]||[]).find(x=>x.id===idRow)||{}:{};let f=fields[id]||[];$("modalTitle").textContent=(idRow?"Uredi zapis — ":"Novi zapis — ")+(defs.find(x=>x.id===id)?.name||id);$("formFields").innerHTML=f.map(x=>{let val=esc(r[x[0]]||"");let el=x[2]?'<select name="'+x[0]+'">'+x[2].split("|").map(o=>'<option '+(o===r[x[0]]?'selected':'')+'>'+o+'</option>').join("")+'</select>':'<input name="'+x[0]+'" value="'+val+'" '+(x[2]==="date"?'type="date"':'')+'>';return '<label>'+x[1]+el+'</label>'}).join("");$("recordForm").dataset.module=id;$("modal").classList.add("open")}
+function openForm(id,idRow){editId=idRow||null;let r=idRow?(db[id]||[]).find(x=>x.id===idRow)||{}:{};let f=fields[id]||[];$("modalTitle").textContent=(idRow?"Uredi zapis — ":"Novi zapis — ")+(defs.find(x=>x.id===id)?.name||id);$("formFields").innerHTML=f.map(x=>{let val=esc(r[x[0]]||"");let el=(x[2]&&x[2]!=="date"&&x[2]!=="time")?'<select name="'+x[0]+'">'+x[2].split("|").map(o=>'<option '+(o===r[x[0]]?'selected':'')+'>'+o+'</option>').join("")+'</select>':'<input name="'+x[0]+'" value="'+val+'" type="'+(x[2]==="date"?"date":x[2]==="time"?"time":"text")+'">';return '<label>'+x[1]+el+'</label>'}).join("");$("recordForm").dataset.module=id;$("modal").classList.add("open")}
 function closeModal(){$("modal").classList.remove("open")}
 $("recordForm").onsubmit=e=>{e.preventDefault();let id=e.target.dataset.module,v=Object.fromEntries(new FormData(e.target));if(!db[id])db[id]=[];if(editId){db[id]=db[id].map(x=>x.id===editId?{...x,...v}:x)}else db[id].unshift({...v,id:String(Date.now())});editId=null;closeModal();save()}
 function del(id,rid){if(confirm("Obrisati demo zapis?")){db[id]=db[id].filter(x=>x.id!==rid);save()}}
