@@ -26,3 +26,8 @@ Svi podaci su izmišljeni. Prototip nije povezan s bazom, CRM-om, dokumentima ni
 [Otvori interaktivni CRM demo](crm-demo.html). Demo omogućava lokalno dodavanje, izmjenu, pretragu i brisanje osnovnih zapisa u modulima: nekretnine, kontakti, upiti, zahtjevi kupaca, nalozi, obilasci, ponude, dokumenti, zadaci i marketing. Podaci ostaju u localStorage tog browsera. To nije produkcijska baza niti sigurna aplikacija. Ne unositi stvarne podatke.
 
 Foto/video modul u glavnom prototipu je samo prikaz radnog toka; napredna AI obrada, 3D/360 i montaža videa nisu implementirani.
+
+
+## Build status
+
+This branch includes automated Prisma schema validation and Next.js production build checks on pushes. Production activation is blocked until a dedicated database URL and authentication secrets are configured; the existing Arhiplus Neon project is intentionally left untouched.
