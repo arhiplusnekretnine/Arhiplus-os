@@ -25,7 +25,10 @@ services:
     networks: [paperless]
 
   webserver:
-    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    image: arhiplus/paperless-ngx:local
+    build:
+      context: .
+      dockerfile: Dockerfile
     restart: unless-stopped
     depends_on:
       db:
@@ -45,7 +48,6 @@ services:
       PAPERLESS_URL: http://localhost:8001
       PAPERLESS_TIME_ZONE: Europe/Sarajevo
       PAPERLESS_OCR_LANGUAGE: eng+bos+hrv+srp_latn
-      PAPERLESS_OCR_LANGUAGES: bos hrv srp-latn
       PAPERLESS_OCR_MODE: skip
       PAPERLESS_CONSUMER_RECURSIVE: "true"
       PAPERLESS_CONSUMER_SUBDIRS_AS_TAGS: "true"
