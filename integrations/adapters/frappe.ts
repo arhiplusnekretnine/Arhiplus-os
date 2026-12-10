@@ -1,5 +1,5 @@
 import "server-only";
-import { ConnectorError, type ConnectorHealth } from "./types";
+import { ConnectorError, type ConnectorHealth } from "./types.js";
 
 /**
  * Minimal server-side Frappe REST client for the local CRM pilot.
