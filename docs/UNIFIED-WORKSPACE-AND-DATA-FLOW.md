@@ -20,10 +20,10 @@ One internal entry point for Arhiplus d.o.o. Mostar, while each mature applicati
 ## Identity and authorization
 - Management creates every staff account; no public registration.
 - Every person has an individual account; shared accounts are prohibited.
-- Roles: management, agent, marketing, finance, bureau staff, system administrator.
+- Roles: management, agent, marketing, finance, system administrator.
 - Permissions are enforced in source applications and verified at API level. Hiding a dashboard link is not authorization.
 - System administrators receive technical access only; it does not automatically grant business approval.
-- AML/KYC, identity, HR, finance and bureau records have separate restricted scopes.
+- AML/KYC, identity, HR and finance records have separate restricted scopes.
 - No SSO claim until an identity provider and every application integration are tested.
 
 ## Cross-system record identity
@@ -32,7 +32,6 @@ The integration layer must maintain stable identifiers:
 - arhiplus_property_id
 - arhiplus_mandate_id
 - arhiplus_agency_case_id
-- arhiplus_bureau_project_id
 - arhiplus_document_id
 - arhiplus_task_id
 - source_system, source_record_id, created_at, updated_at
