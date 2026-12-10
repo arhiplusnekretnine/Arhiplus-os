@@ -10,7 +10,7 @@ Create one controlled workspace for Arhiplus d.o.o. Mostar by integrating mature
 ## Required workflows
 1. Capture enquiries from supported channels, identify duplicates, record source, assign a responsible person, and create a follow-up task.
 2. Prepare contract and AML/KYC checklists and templates; staff arrange physical signatures and upload scans.
-3. Register properties and projects with structured facts, source documents, media, and verification dates.
+3. Register properties with structured facts, source documents, media, and verification dates.
 4. OCR and classify uploaded documents; suggest links to clients, properties, or cases for human confirmation.
 5. Draft listing copy and marketing content only from verified property information.
 6. Publish or schedule content only through official APIs or permitted integrations; require approval before paid campaigns.
@@ -19,10 +19,9 @@ Create one controlled workspace for Arhiplus d.o.o. Mostar by integrating mature
 9. Record viewing requests; staff must confirm, decline, or suggest another time.
 10. Track offers, counteroffers, negotiations, notary preparation, handover, commission, and archive completion.
 11. Produce owner reports with privacy controls and staff approval where appropriate.
-12. Track bureau project phases, submissions, reviews, costs, consultants, and approvals.
 
 ## Roles
-Management, agents, marketing, finance, and project-bureau staff. No public self-registration. Client access is optional and deferred.
+Management, agents, marketing, and finance. No public self-registration. Client access is optional and deferred.
 
 ## AI and approval rules
 - Distinguish verified facts, suggestions, assumptions, and missing information.
