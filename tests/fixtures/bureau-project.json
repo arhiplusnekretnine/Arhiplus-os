@@ -1,0 +1,22 @@
+{
+  "project_id": "BUREAU-DEMO-001",
+  "client_ref": "CONTACT-DEMO-001",
+  "project_type": "legalization",
+  "status": "lead",
+  "project_name": "Fictional legalization project",
+  "site_location": "Mostar area — demo only",
+  "scope": "Example scope only",
+  "responsible_person": "BUREAU-LEAD-DEMO-001",
+  "milestones": [
+    {
+      "name": "Collect inputs",
+      "status": "not_started"
+    }
+  ],
+  "deliverables": [],
+  "consultants": [],
+  "budget": 0,
+  "currency": "BAM",
+  "costs": [],
+  "risks": []
+}
