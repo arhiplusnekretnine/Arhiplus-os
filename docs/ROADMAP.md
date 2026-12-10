@@ -15,6 +15,7 @@ This roadmap defines deliverables and exit criteria. A phase is not complete mer
 - [x] Add Paperless-ngx and Activepieces local Docker Compose configurations with private environment templates.
 - [x] Add local secret generation, start, status and stop scripts.
 - [x] Define property, buyer, viewing, offer, handover and bureau-project schemas plus workflow and role specifications.
+- [x] Add complete feature matrix, AI assistant specification, unified data-flow design and implementation backlog.
 - [ ] Validate Compose files and run all modules on the Windows workstation.
 - [ ] Start the dashboard on the Windows PC and confirm it loads.
 
@@ -74,7 +75,26 @@ This roadmap defines deliverables and exit criteria. A phase is not complete mer
 
 **Exit:** each enabled channel has a documented owner, permission, cost, rate limits, and failure handling.
 
-## Phase 6 — Production
+## Phase 6 — Public web, media and AI
+- [ ] Build public company site and approved property catalogue.
+- [ ] Build internal Arhiplus workspace UI and role-aware navigation.
+- [ ] Implement multilingual interface and light/dark themes.
+- [ ] Implement original/derivative media pipeline and video presets.
+- [ ] Implement permission-filtered AI assistant with citations and approval inbox.
+- [ ] Add chatbot only after verified knowledge base and escalation route.
+
+**Exit:** all outputs use approved facts; AI and media tests pass; no unsupported claims.
+
+## Phase 7 — Finance and management
+- [ ] Select finance/accounting system after Bosnia and Herzegovina accounting/tax proof-of-fit.
+- [ ] Implement commission and project-fee pipeline reporting.
+- [ ] Implement invoice, expense, receivable and payment status workflow.
+- [ ] Implement management dashboards and overdue/risk alerts.
+- [ ] Validate reports against source records and accountant review.
+
+**Exit:** report totals reconcile to source records and access is role-limited.
+
+## Phase 8 — Production
 - [ ] Approve Linux VPS, budget, domain, and data region.
 - [ ] Deploy production images with pinned versions.
 - [ ] Configure TLS, VPN/SSO, firewall, monitoring, and least privilege.
