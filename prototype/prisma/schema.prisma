@@ -113,6 +113,7 @@ model Contact {
  communications CommunicationLog[]
  checklist DocumentChecklist[]
  handovers HandoverRecord[]
+ workflows DossierWorkflow[]
 }
 model ContactChannel {
  id String @id @default(cuid())
@@ -171,6 +172,7 @@ model Property {
  priceHistory PropertyPriceHistory[]
  checklist DocumentChecklist[]
  handovers HandoverRecord[]
+ workflows DossierWorkflow[]
 }
 model PropertyOwner {
  propertyId String
@@ -315,6 +317,7 @@ model Mandate {
  documents DocumentRecord[]
  checklist DocumentChecklist[]
  commission CommissionRecord[]
+ workflows DossierWorkflow[]
  contact Contact @relation(fields:[contactId],references:[id])
  property Property @relation(fields:[propertyId],references:[id])
 }
@@ -486,4 +489,24 @@ model AuditLog {
  createdAt DateTime @default(now())
  actor User? @relation(fields:[actorId],references:[id])
  @@index([entityType,entityId,createdAt])
+}
+
+
+model DossierWorkflow {
+ id String @id @default(cuid())
+ type String
+ title String
+ status String @default("DRAFT")
+ data Json
+ contactId String?
+ propertyId String?
+ mandateId String?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ contact Contact? @relation(fields:[contactId],references:[id],onDelete:Cascade)
+ property Property? @relation(fields:[propertyId],references:[id],onDelete:Cascade)
+ mandate Mandate? @relation(fields:[mandateId],references:[id],onDelete:Cascade)
+ @@index([type,contactId])
+ @@index([type,propertyId])
+ @@index([type,mandateId])
 }
