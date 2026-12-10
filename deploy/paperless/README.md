@@ -38,3 +38,10 @@ The pilot starts with English OCR only because language packs and recognition ac
 - Never expose this pilot to the public internet.
 - Do not put real contracts, IDs, bank statements, or client data in this pilot until production security, role permissions, retention, and backup/restore are approved.
 - Keep .env private. Back up the encryption secret securely with the data; without it, recovery may be impaired.
+
+## OCR language configuration
+The pilot requests English plus Bosnian, Croatian, and Serbian Latin OCR:
+- `PAPERLESS_OCR_LANGUAGE=eng+bos+hrv+srp_latn`
+- `PAPERLESS_OCR_LANGUAGES=bos hrv srp-latn`
+
+The extra language packages are installed by Paperless on container startup. This may increase startup time and OCR CPU usage. Test representative typed and scanned documents in Bosnian/Croatian/Serbian Latin before deciding whether this combination is optimal. OCR output is a search aid, not a verified transcription; staff must compare critical names, parcel identifiers, amounts, and legal text against the original.
