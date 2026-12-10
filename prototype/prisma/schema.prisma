@@ -1,0 +1,281 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum UserRole { MANAGEMENT AGENT MARKETING FINANCE ADMIN }
+enum LeadStage { NEW CONTACT_ATTEMPTED CONTACTED QUALIFIED REQUIREMENT_CAPTURED MATCHING VIEWING OFFER NEGOTIATION WON LOST ARCHIVED }
+enum PropertyStatus { DRAFT VERIFYING ACTIVE RESERVED SOLD RENTED WITHDRAWN ARCHIVED }
+enum TaskStatus { OPEN IN_PROGRESS WAITING DONE CANCELLED }
+enum DocumentStatus { MISSING RECEIVED REVIEW APPROVED REJECTED EXPIRED }
+enum ViewingStatus { REQUESTED PROPOSED CONFIRMED COMPLETED CANCELLED NO_SHOW }
+model User {
+ id String @id @default(cuid())
+ email String @unique
+ name String
+ passwordHash String
+ role UserRole @default(AGENT)
+ active Boolean @default(true)
+ createdAt DateTime @default(now())
+ assignedLeads Lead[] @relation("LeadAssignee")
+ tasks Task[] @relation("TaskAssignee")
+ activities Activity[]
+}
+model Organization {
+ id String @id @default(cuid())
+ name String
+ legalName String?
+ taxNumber String?
+ contacts ContactOrganization[]
+}
+model Contact {
+ id String @id @default(cuid())
+ firstName String
+ lastName String
+ displayName String
+ contactType String @default("PERSON")
+ roles String[]
+ preferredChannel String?
+ preferredLanguage String?
+ source String?
+ consentMarketing Boolean @default(false)
+ doNotContact Boolean @default(false)
+ address String?
+ city String?
+ notes String?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ channels ContactChannel[]
+ organizations ContactOrganization[]
+ ownedProperties PropertyOwner[]
+ leads Lead[]
+ requirements BuyerRequirement[]
+ activities Activity[]
+ tasks Task[]
+ documents DocumentRecord[]
+ viewings Viewing[]
+ offers Offer[]
+}
+model ContactChannel {
+ id String @id @default(cuid())
+ contactId String
+ kind String
+ value String
+ normalized String
+ isPrimary Boolean @default(false)
+ contact Contact @relation(fields:[contactId],references:[id],onDelete:Cascade)
+ @@unique([contactId,kind,normalized])
+ @@index([normalized])
+}
+model ContactOrganization {
+ contactId String
+ organizationId String
+ title String?
+ contact Contact @relation(fields:[contactId],references:[id],onDelete:Cascade)
+ organization Organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
+ @@id([contactId,organizationId])
+}
+model Property {
+ id String @id @default(cuid())
+ reference String @unique
+ title String
+ propertyType String
+ transactionType String
+ status PropertyStatus @default(DRAFT)
+ city String
+ locality String?
+ address String?
+ cadastralMunicipality String?
+ parcelReference String?
+ areaNetM2 Decimal? @db.Decimal(12,2)
+ landAreaM2 Decimal? @db.Decimal(12,2)
+ rooms Decimal? @db.Decimal(4,1)
+ floor String?
+ condition String?
+ heating String?
+ askingPrice Decimal? @db.Decimal(16,2)
+ currency String @default("BAM")
+ publicDescription String?
+ internalNotes String?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ owners PropertyOwner[]
+ leads Lead[]
+ facts PropertyFact[]
+ media MediaAsset[]
+ documents DocumentRecord[]
+ mandates Mandate[]
+ viewings Viewing[]
+ offers Offer[]
+ activities Activity[]
+}
+model PropertyOwner {
+ propertyId String
+ contactId String
+ ownershipPct Decimal? @db.Decimal(5,2)
+ isPrimary Boolean @default(false)
+ basis String?
+ property Property @relation(fields:[propertyId],references:[id],onDelete:Cascade)
+ contact Contact @relation(fields:[contactId],references:[id])
+ @@id([propertyId,contactId])
+}
+model PropertyFact {
+ id String @id @default(cuid())
+ propertyId String
+ key String
+ value Json
+ sourceType String
+ sourceReference String?
+ verification String @default("UNVERIFIED")
+ verifiedAt DateTime?
+ property Property @relation(fields:[propertyId],references:[id],onDelete:Cascade)
+}
+model Lead {
+ id String @id @default(cuid())
+ title String
+ source String
+ sourceExternalId String?
+ stage LeadStage @default(NEW)
+ contactId String?
+ propertyId String?
+ assigneeId String?
+ budgetMin Decimal? @db.Decimal(16,2)
+ budgetMax Decimal? @db.Decimal(16,2)
+ currency String @default("BAM")
+ nextAction String?
+ nextActionAt DateTime?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ contact Contact? @relation(fields:[contactId],references:[id])
+ property Property? @relation(fields:[propertyId],references:[id])
+ assignee User? @relation("LeadAssignee",fields:[assigneeId],references:[id])
+ activities Activity[]
+ tasks Task[]
+ @@index([stage,assigneeId,createdAt])
+}
+model BuyerRequirement {
+ id String @id @default(cuid())
+ contactId String
+ title String?
+ propertyTypes String[]
+ locations Json
+ budgetMin Decimal? @db.Decimal(16,2)
+ budgetMax Decimal? @db.Decimal(16,2)
+ areaMinM2 Decimal? @db.Decimal(12,2)
+ areaMaxM2 Decimal? @db.Decimal(12,2)
+ roomsMin Decimal? @db.Decimal(4,1)
+ mustHave Json?
+ excluded Json?
+ timing String?
+ active Boolean @default(true)
+ contact Contact @relation(fields:[contactId],references:[id],onDelete:Cascade)
+}
+model Activity {
+ id String @id @default(cuid())
+ kind String
+ direction String?
+ subject String?
+ summary String?
+ occurredAt DateTime @default(now())
+ contactId String?
+ propertyId String?
+ leadId String?
+ actorId String?
+ metadata Json?
+ contact Contact? @relation(fields:[contactId],references:[id])
+ property Property? @relation(fields:[propertyId],references:[id])
+ lead Lead? @relation(fields:[leadId],references:[id])
+ actor User? @relation(fields:[actorId],references:[id])
+}
+model Task {
+ id String @id @default(cuid())
+ title String
+ description String?
+ status TaskStatus @default(OPEN)
+ priority String @default("NORMAL")
+ dueAt DateTime?
+ contactId String?
+ leadId String?
+ assigneeId String?
+ completedAt DateTime?
+ createdAt DateTime @default(now())
+ contact Contact? @relation(fields:[contactId],references:[id])
+ lead Lead? @relation(fields:[leadId],references:[id])
+ assignee User? @relation("TaskAssignee",fields:[assigneeId],references:[id])
+}
+model DocumentRecord {
+ id String @id @default(cuid())
+ title String
+ category String
+ storageKey String
+ mimeType String?
+ sizeBytes BigInt?
+ status DocumentStatus @default(RECEIVED)
+ version Int @default(1)
+ checksum String?
+ restricted Boolean @default(false)
+ contactId String?
+ propertyId String?
+ mandateId String?
+ createdAt DateTime @default(now())
+ contact Contact? @relation(fields:[contactId],references:[id])
+ property Property? @relation(fields:[propertyId],references:[id])
+ mandate Mandate? @relation(fields:[mandateId],references:[id])
+}
+model MediaAsset {
+ id String @id @default(cuid())
+ propertyId String
+ kind String
+ originalKey String
+ derivativeKey String?
+ isOriginal Boolean @default(true)
+ rightsStatus String @default("UNKNOWN")
+ aiEdited Boolean @default(false)
+ disclosure String?
+ createdAt DateTime @default(now())
+ property Property @relation(fields:[propertyId],references:[id],onDelete:Cascade)
+}
+model Mandate {
+ id String @id @default(cuid())
+ contractNumber String @unique
+ contactId String
+ propertyId String
+ agentId String
+ exclusive Boolean @default(false)
+ commissionPct Decimal @default(3) @db.Decimal(5,2)
+ vatPct Decimal @default(17) @db.Decimal(5,2)
+ startDate DateTime
+ endDate DateTime
+ signedAt DateTime?
+ status String @default("DRAFT")
+ contact Contact @relation(fields:[contactId],references:[id])
+ property Property @relation(fields:[propertyId],references:[id])
+}
+model Viewing {
+ id String @id @default(cuid())
+ propertyId String
+ contactId String
+ agentId String
+ startsAt DateTime
+ status ViewingStatus @default(REQUESTED)
+ outcome String?
+ feedback String?
+ nextAction String?
+ property Property @relation(fields:[propertyId],references:[id])
+ contact Contact @relation(fields:[contactId],references:[id])
+}
+model Offer {
+ id String @id @default(cuid())
+ propertyId String
+ contactId String
+ amount Decimal @db.Decimal(16,2)
+ currency String @default("BAM")
+ status String @default("RECEIVED")
+ conditions String?
+ validUntil DateTime?
+ createdAt DateTime @default(now())
+ property Property @relation(fields:[propertyId],references:[id])
+ contact Contact @relation(fields:[contactId],references:[id])
+}
