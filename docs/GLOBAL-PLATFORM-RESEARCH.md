@@ -1,58 +1,93 @@
-# Globalna platforma za nekretnine — istraživanje za Arhiplus OS
+# Globalno istraživanje portala, CRM-ova i medijskih alata
+Pregled: 10.12.2026. Istraživanje identifikuje platforme i mogućnosti; ne znači da Arhiplus ima ugovor ili API pristup.
 
-Pregled kandidata, 10.12.2026. Ovo nije potvrda API pristupa niti ugovora.
+## Preporuka za Arhiplus
+Napraviti centralni CRM kao izvor istine, zatim ga povezivati adapterima. Prioritet: OLX.ba, Indomio, vlastiti web + GoHome indeksiranje, Doma.ba feed, e-mail/WhatsApp/Meta lead intake, Pedra foto/video API. Za premium nekretnine dodati Matterport/360. Kanonski model uskladiti s RESO Data Dictionary 2.1 / RCF, a za evropske feedove podržati OpenImmo XML.
 
-## CRM funkcije koje treba usvojiti
-- Jedinstveni dosje kontakta sa historijom poziva, poruka, e-mailova, obilazaka i dokumenata.
-- Prodajni pipeline, automatski zadaci, podsjetnici i mjerenje vremena do prvog odgovora.
-- Buyer matching sa objašnjenjem kriterija koji odgovaraju i onih koji nedostaju.
-- Dosje nekretnine sa izvorom svake činjenice, datumom provjere, pravnim statusom i historijom cijena.
-- Distribucija oglasa i status sinhronizacije po kanalu.
-- Transakcijski checklist, odobrenja, provizije, primopredaja i arhiva.
-- Izvještaji vlasnicima, analitika tima, audit trail i prava pristupa.
+## BiH i region
+| Portal | Potvrđena informacija | Odluka |
+|---|---|---|
+| OLX.ba | Postoji API dokumentacija i partnerski integratori; OLX navodi vanjske partnere za integracije. | Pribaviti partner route, ugovor i testne kredencijale. |
+| Indomio | Dokumentovan REST/XML servis za slanje pojedinačnih oglasa, uz testnu agenciju preko podrške. | Pribaviti testni nalog i testirati create/update/unpublish. |
+| GoHome | Agencija može prijaviti web-stranicu da GoHome indeksira oglase; navodi izvore/portale koje prati. | Napraviti kvalitetan javni katalog i prijaviti arhiplusnekretnine.com. |
+| Doma.ba | Dokumentovan XML/CSV import za agencije, mapiranje polja, probni uvoz i interval sinhronizacije. | Pribaviti feed specifikaciju i testni import. |
+| Nekretnine.ba | GoHome ga navodi kao preporučeni izvor, ali službeni API/feed nije potvrđen u ovom pregledu. | Tražiti direktnu specifikaciju. |
+| BH Nekretnine | Službeni API/feed nije potvrđen u ovom pregledu. | Tražiti direktnu specifikaciju. |
+| Market.ba, Imovina.ba, Realitica, Nekretnine365, Centar-nekretnina, Webnekretnine | GoHome ih navodi među izvorima koje preporučuje/indeksira. | Kandidati; potvrditi prava, feed i komercijalne uslove. |
+| Njuškalo, Crozilla, 4zida, Nekretnine.rs, Estitor, Nepremicnine.net | Regionalni portali za kasniji talas. | Provjeriti zasebne ugovore i feedove. |
 
-## Portali za istražiti po tržištima
-- BiH: OLX.ba, GoHome.ba, Indomio.ba, Nekretnine.ba, BH Nekretnine.
-- Hrvatska: Njuškalo, Crozilla, Index Oglasi, Oglasnik.
-- Srbija/Crna Gora: 4zida, Nekretnine.rs, City Expert, Estitor.
-- Slovenija: Nepremicnine.net.
-- Njemačka/Austrija: ImmobilienScout24, Immowelt, Immonet, willhaben.
-- UK/Irska: Rightmove, Zoopla, OnTheMarket, Daft.ie.
-- Španija/Portugal/Italija: Idealista, Fotocasa, Habitaclia, Immobiliare.it, Imovirtual.
-- Francuska/Benelux/Poljska/Nordics: SeLoger, Leboncoin, Funda, Otodom, Hemnet.
-- SAD/Kanada: Zillow, Realtor.com, Redfin, Realtor.ca (MLS/IDX uslovi).
-- Bliski istok: Bayut, Property Finder, Dubizzle.
-- Azija/Australija: 99.co, PropertyGuru, Realestate.com.au, Domain, iProperty.
+Lokalni izvori:
+- OLX API: https://api-documentation.olx.ba/ i https://api-documentation.olx.ba/partners
+- Indomio: https://feed.indomio.com/docs/nrs/in/get-start
+- GoHome: https://www.gohome.ba/prijava-stranice
+- Doma.ba: https://doma.ba/pomoc/agenti
 
-## Integracijski standardi
-OpenImmo je koristan evropski XML standard koji treba razmotriti kao interni adapter. Propertybase dokumentacija navodi podršku za brojne portale i OpenImmo/IS24 feedove; pojedini kanali traže direktni dogovor ili komercijalni paket. Rightmove je prvenstveno agent feed za slanje oglasa, Daft.ie pristup je po odobrenju, a dostupnost Zoopla API-ja je promjenjiva i mora se potvrditi direktno. Listingrail navodi jedinstveni API za pretragu podataka iz više portala, ali to ne daje automatsko pravo ponovne objave tih podataka.
+## Međunarodni portali
+Njemačka: ImmobilienScout24, Immowelt, Immonet. Austrija: willhaben, ImmoScout24.at. Švicarska: Homegate, ImmoScout24.ch, Newhome. UK: Rightmove, Zoopla, OnTheMarket, PrimeLocation. Irska: Daft.ie, MyHome.ie. Španija: Idealista, Fotocasa, Habitaclia. Portugal: Idealista, Imovirtual, Casa Sapo. Italija: Immobiliare.it, Idealista, Casa.it. Francuska: SeLoger, Leboncoin, Bien'ici. Nizozemska: Funda, Pararius. Belgija: Immoweb, Zimmo. Poljska: Otodom, Morizon. Nordics: Hemnet, Booli, Finn.no. SAD: Zillow, Realtor.com, Redfin, Homes.com. Kanada: Realtor.ca. Australija: realestate.com.au, Domain, Allhomes. UAE: Bayut, Property Finder, Dubizzle. Singapur/Malezija/Indonezija: PropertyGuru, 99.co, iProperty. Kina/prekogranično: Juwai i međunarodni portali.
 
-## Foto, video, 3D i marketing alati
-- ReHub Studio: HDR, uklanjanje nereda, virtual staging, video od fotografija, 360 ture i tlocrti.
-- FloorStage: AI obrada fotografija, virtual staging, tlocrti i galerije za isporuku klijentu.
-- Zestio: foto studio, video, društveni formati, 2D/3D tlocrti, ture, kalendar i API.
-- Domova: foto alati, AI staging, video pokreti, montaža i brendirani video.
-- Realito: foto korekcija, uklanjanje distrakcija, virtual staging, video timeline i virtual tour.
+Nije potvrđen API samo zato što je portal naveden. Primjer evropskog pregleda: Rightmove je upload feed, Zoopla javni API je ugašen, Daft.ie i Idealista daju pristup po prijavi, ImmoScout24 traži poslovni ugovor. Svaki portal mora proći vlastiti test i provjeru prava.
 
-## Predloženi redoslijed integracija
-1. OLX.ba i portali koje Arhiplus već koristi: pribaviti direktni feed/API zahtjev i testni nalog.
-2. Web katalog i društvene mreže kroz službene API-je i poslovne naloge.
-3. E-mail i WhatsApp kroz dozvoljene API-je, uz evidentiranu saglasnost i historiju komunikacije.
-4. Testirati 2–3 foto/video servisa na istom setu fotografija i uporediti kvalitet, cijenu po nekretnini, prava korištenja i privatnost.
-5. Uvesti OpenImmo adapter i standardizirani interni format oglasa; svaki portal dobija zasebno mapiranje polja i status.
+## CRM platforme — funkcije koje treba preuzeti
+| Platforma | Ideje/funkcije |
+|---|---|
+| Follow Up Boss | Lead routing, action plans, brz prvi odgovor, nurture kampanje, dnevne liste poziva, closing plan. |
+| Propertybase / Salesforce | Kontakti, listing, inquiry-to-listing matching, ponude, closing, izvještaji, portal distribucija. |
+| Reapit | End-to-end rad agencije, portal integracije, API, data migration, onboarding. |
+| Lofty / BoldTrail | Lead nurturing, marketing automation i agent productivity. |
+| HubSpot / Zoho / Pipedrive | Workflow, segmentacija, pipeline, e-mail, izvještaji i API ekosistem; potrebna nekretninska prilagodba. |
+| Frappe CRM | Otvorena prilagodljiva CRM osnova; kandidat za lokalni pilot, ne konačni izbor bez testiranja. |
 
-## Obavezni status konektora
-Nije provjeren / Kontaktiran / Ugovor u toku / Testno povezano / Aktivno / Greška / Pauzirano. Za svaki konektor bilježiti vlasnika, službenu dokumentaciju, autentifikaciju, dozvole, naknadu, limit, format, mapiranje, retry, log, odobrenje i datum zadnje provjere.
+Obavezno preuzeti: omnichannel lead intake, automatsku dodjelu, SLA/speed-to-lead, akcione planove, historiju komunikacije, deduplikaciju, matching, saved searches, closing checklist, owner reports, agent scorecards i razlog izgubljenog upita.
 
-## Sigurnosna pravila
-Ne koristiti scraping niti neslužbenu automatizaciju. Ne označavati kanal kao povezan bez stvarnog testa. Ne objavljivati oglas bez ljudskog odobrenja. AI staging i virtualne izmjene moraju biti jasno označene kao ilustrativne i ne smiju prikazivati lažne karakteristike nekretnine.
+CRM izvori:
+- Follow Up Boss action plans: https://help.followupboss.com/hc/en-us/articles/4420145417495-Recommended-Action-Plans
+- Follow Up Boss lead conversion: https://help.followupboss.com/hc/en-us/articles/1500008556061-How-to-Convert-Your-Paid-Internet-Leads
+- Propertybase portals: https://help.propertybase.com/hc/en-us/articles/203757446-Portal-Integration-Overview
+- Propertybase lead capture: https://help.propertybase.com/hc/en-us/articles/203549676-Capturing-Leads-from-Portals
+- Reapit: https://www.reapit.com/platform
+- HubSpot workflows: https://knowledge.hubspot.com/get-started/automate-your-processes
 
-## Izvori
-- Propertybase portal integrations: https://help.propertybase.com/hc/en-us/articles/203757446-Portal-Integration-Overview
-- Listingrail Europe overview: https://listingrail.com/europe/
-- Listingrail unified API: https://listingrail.com/
-- ReHub Studio: https://www.rehub.studio/
-- FloorStage: https://floorstage.com/
-- Zestio: https://www.zestio.de/en
-- Domova: https://domova.ai/
-- Realito: https://realito.ai/
+## Foto, video, 3D, tlocrti i 360
+| Alat | Namjena | Predložena uloga |
+|---|---|---|
+| Pedra AI | REST API: photo enhance, perspective, virtual staging, remove object, video, reels, voiceover, floor plan, virtual tour, social posts. | Prvi kandidat za API pilot. |
+| Matterport | 3D digital twins, dollhouse, interaktivne ture i mjere. | Premium nekretnine. |
+| BoxBrownie | Foto obrada, virtual staging, tlocrti. | Kandidat za vanjsku uslugu; API/white-label provjeriti. |
+| CubiCasa | Mobilno snimanje i tlocrti. | Brzi tlocrtni workflow. |
+| iGUIDE | 3D ture, tlocrti i mjerenja. | Tačnija premium dokumentacija. |
+| CloudPano | 360 virtual tours. | Jednostavnije ture; API/white-label provjeriti. |
+| Canva / CapCut | Brendirani vizuali i ručna video montaža. | Marketing alati, ne backend konektori bez službenog API-ja. |
+
+Pedra dokumentacija: https://pedra.ai/api-documentation  
+Matterport: https://matterport.com/industries/real-estate  
+BoxBrownie: https://www.boxbrownie.com/  
+CubiCasa: https://www.cubi.casa/  
+iGUIDE: https://www.iguide.com/  
+CloudPano: https://www.cloudpano.com/
+
+Virtual staging, uklanjanje namještaja, sky replacement i renderi moraju biti označeni kao ilustrativni; originali ostaju nepromijenjeni.
+
+## Standardi
+- RESO Web API i Data Dictionary 2.1: standardna polja i resursi za nekretnine, medije, agente, urede i događaje. DD 2.1 je odobren 05.10.2026. i trenutni je standard za RESO certifikaciju.
+- RESO Common Format: API-agnostički JSON format usklađen s Data Dictionary.
+- OpenImmo XML: evropski feed adapter.
+- Interni canonical model: Arhiplus je izvor istine; portali dobijaju zasebno mapiranje, eksterni ID, status i sync historiju.
+
+Izvori:
+- https://www.reso.org/reso-web-api/
+- https://dd.reso.org/
+- https://dd.reso.org/DD2.1/about/
+- https://www.reso.org/knowledge-base/reso-common-format-faq/
+- https://transport.reso.org/
+- https://www.openimmo.de/
+
+## Redoslijed
+1. OLX, Indomio, GoHome, Doma.ba.
+2. Vlastiti web katalog, SEO lokacijske stranice i lead intake.
+3. WhatsApp Business, e-mail i Meta lead forms.
+4. Pedra pilot na 10 odobrenih fotografija/nekretnina; porediti kvalitet, trošak i vrijeme.
+5. Matterport/360 pilot za premium oglase.
+6. Regionalni i globalni portali prema potražnji.
+7. RESO/RCF i OpenImmo adapteri.
+
+Ne koristiti scraping, ne izlagati API ključeve browseru, ne objavljivati bez ljudskog odobrenja i ne slati lične dokumente vanjskim AI servisima.

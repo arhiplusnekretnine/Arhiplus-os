@@ -1,0 +1,85 @@
+version: 1
+last_reviewed: "2026-12-10"
+policy:
+  canonical_source: "Arhiplus OS"
+  no_scraping: true
+  human_approval_required_for_publication: true
+  secrets_in_git: false
+connectors:
+  - id: olx_ba
+    name: "OLX.ba"
+    category: portal
+    status: access_request_required
+    mode: partner_api
+    docs: "https://api-documentation.olx.ba/"
+  - id: indomio
+    name: "Indomio"
+    category: portal
+    status: access_request_required
+    mode: rest_xml
+    docs: "https://feed.indomio.com/docs/nrs/in/get-start"
+  - id: gohome
+    name: "GoHome"
+    category: portal
+    status: researched
+    mode: website_indexing
+    docs: "https://www.gohome.ba/prijava-stranice"
+  - id: doma_ba
+    name: "Doma.ba"
+    category: portal
+    status: access_request_required
+    mode: xml_csv_feed
+    docs: "https://doma.ba/pomoc/agenti"
+  - id: nekretnine_ba
+    name: "Nekretnine.ba"
+    category: portal
+    status: access_request_required
+    mode: unknown
+  - id: bh_nekretnine
+    name: "BH Nekretnine"
+    category: portal
+    status: access_request_required
+    mode: unknown
+  - id: pedra
+    name: "Pedra AI"
+    category: media
+    status: access_request_required
+    mode: rest_api
+    docs: "https://pedra.ai/api-documentation"
+    capabilities: [photo_enhance, virtual_staging, object_removal, video, reels, voiceover, floor_plan, virtual_tour, social_publish]
+  - id: matterport
+    name: "Matterport"
+    category: media
+    status: access_request_required
+    mode: hosted_3d_tours
+    docs: "https://matterport.com/industries/real-estate"
+  - id: meta
+    name: "Meta"
+    category: marketing
+    status: access_request_required
+    mode: graph_api_webhooks
+  - id: whatsapp_business
+    name: "WhatsApp Business"
+    category: communications
+    status: access_request_required
+    mode: cloud_api_or_bsp
+  - id: email
+    name: "Business email"
+    category: communications
+    status: config_ready
+    mode: oauth_or_imap_smtp
+  - id: paperless
+    name: "Paperless-ngx"
+    category: documents
+    status: config_ready
+    mode: self_hosted
+  - id: activepieces
+    name: "Activepieces"
+    category: automation
+    status: config_ready
+    mode: self_hosted
+  - id: frappe_crm
+    name: "Frappe CRM"
+    category: crm
+    status: config_ready
+    mode: self_hosted_pilot
