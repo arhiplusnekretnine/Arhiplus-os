@@ -62,7 +62,6 @@ No automatic acceptance or negotiation.
 5. Check final document archive and outstanding tasks.
 6. Close case after human confirmation.
 
-## WF-08 Project bureau
 1. Capture project enquiry and client.
 2. Prepare scope/offer and obtain approval.
 3. Register contract and milestones.
