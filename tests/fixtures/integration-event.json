@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-test-0001",
+  "event_type": "lead.created",
+  "schema_version": 1,
+  "source_system": "fictional-test",
+  "source_record_id": "lead-test-001",
+  "occurred_at": "2026-12-10T12:00:00Z",
+  "actor_id": "agent-test-01",
+  "correlation_id": "corr-test-001",
+  "idempotency_key": "lead-created-test-001",
+  "status": "pending",
+  "attempt_count": 0,
+  "payload_ref": "fictional://lead-test-001",
+  "last_error_code": null
+}
