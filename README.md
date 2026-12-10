@@ -2,7 +2,7 @@
 
 **Central operating system for Arhiplus d.o.o. Mostar.**
 
-The goal is one controlled workspace for the real-estate agency and project bureau, built by integrating proven software and adding only the Arhiplus-specific workflows that are genuinely missing.
+The goal is one controlled workspace for the real-estate agency , built by integrating proven software and adding only the Arhiplus-specific workflows that are genuinely missing.
 
 ## Current status
 
@@ -20,7 +20,7 @@ The project is in **local pilot preparation**. Homepage, Paperless-ngx and Activ
 
 ## Business areas
 - Real estate: enquiries, owners, buyers, properties, mandates, viewings, offers, negotiations, sales, commissions, reporting.
-- Project bureau: clients, projects, contracts, design stages, deliverables, supervision, consultants, costs, approvals.
+-  clients, projects, contracts, design stages, deliverables, supervision, consultants, costs, approvals.
 - Shared: contacts, documents, tasks, communications, staff, reminders, management reporting.
 - Public web and property catalogue, media studio, AI assistant, marketing and channel integrations are specified but not yet implemented.
 
@@ -35,6 +35,8 @@ The project is in **local pilot preparation**. Homepage, Paperless-ngx and Activ
 
 ## Project documents
 - [Business requirements](docs/REQUIREMENTS.md)
+- [Feature preview](prototype/README.md)
+- [Feature suggestions](docs/PRODUCT-ENHANCEMENTS.md)
 - [Complete feature matrix](docs/FEATURE-COMPLETENESS-MATRIX.md)
 - [Implementation backlog and exit gates](docs/IMPLEMENTATION-BACKLOG.md)
 - [Unified workspace and data flow](docs/UNIFIED-WORKSPACE-AND-DATA-FLOW.md)
