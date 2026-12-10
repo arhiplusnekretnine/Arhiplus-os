@@ -1,0 +1,21 @@
+{
+  "requirement_id": "REQUIREMENT-DEMO-001",
+  "contact_ref": "CONTACT-DEMO-001",
+  "status": "active",
+  "locations": [
+    "Mostar"
+  ],
+  "property_types": [
+    "apartment"
+  ],
+  "budget_min": 100000,
+  "budget_max": 200000,
+  "currency": "BAM",
+  "area_min_m2": 45,
+  "bedrooms_min": 1,
+  "must_have": [
+    "parking"
+  ],
+  "contact_preference": "email",
+  "assigned_agent": "AGENT-DEMO-001"
+}
