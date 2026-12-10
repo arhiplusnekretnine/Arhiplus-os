@@ -1,0 +1,14 @@
+{
+  "event_id": "OFFER-DEMO-001",
+  "case_ref": "CASE-DEMO-001",
+  "event_type": "offer",
+  "amount": 175000,
+  "currency": "BAM",
+  "party_role": "buyer",
+  "conditions": [
+    "fictional example only"
+  ],
+  "status": "draft",
+  "created_at": "2026-01-21T10:00:00Z",
+  "created_by": "AGENT-DEMO-001"
+}
