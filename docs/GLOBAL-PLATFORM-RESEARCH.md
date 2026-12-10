@@ -91,3 +91,56 @@ Izvori:
 7. RESO/RCF i OpenImmo adapteri.
 
 Ne koristiti scraping, ne izlagati API ključeve browseru, ne objavljivati bez ljudskog odobrenja i ne slati lične dokumente vanjskim AI servisima.
+
+
+## Šta konkurentski sistemi imaju, a ARHIPLUS OS još nema
+
+Ovo je razlika između tržišnih proizvoda i stvarnog stanja repozitorija na dan 10.12.2026. Funkcija opisana u specifikaciji nije implementirana.
+
+| Tržišna funkcija | Šta nude | Naše stvarno stanje | Prioritet |
+|---|---|---|---|
+| Follow Up Boss — speed-to-lead | Brza obrada internet upita, automatska dodjela, action plans i follow-up. | Nema aktivnog inboxa, SLA tajmera, automatske dodjele ni kampanja. | P0 |
+| Propertybase/Salesforce — portal lead capture | Uvoz leadova s portala i povezivanje s kontaktom, oglasom i agentom. | Nema konektora ni stvarnih portal leadova. | P0 |
+| Reapit — agency operations | Integrisani tok rada agencije, listing/portal ekosistem i API. | Nema kompletne aplikacije ni produkcijskog toka od naloga do prodaje. | P0 |
+| HubSpot/Zoho — workflow engine | Okidači, uslovi, dodjela, podsjetnici, eskalacije i praćenje. | Activepieces je konfiguracijski plan; nije povezan s CRM-om. | P0 |
+| Pedra — media studio | AI obrada fotografija, virtual staging, video, 360 ture, tlocrti i društvene objave. | Nema upload pipeline-a, media editor UI-ja ni Pedra povezivanja. | P1 |
+| Matterport/iGUIDE/CubiCasa | 3D/360 ture, tlocrti i mjerenja uz odgovarajuće snimanje. | Nema 3D/360 snimanja ni generisanja tlocrta. | P1 |
+| Modern CRM — matching | Povezivanje kriterija kupca s ponudom, saved searches i preporuke. | Specifikacija i šema postoje; algoritam i UI ne postoje. | P1 |
+| Owner reporting | Izvještaji vlasniku o upitima, obilascima, ponudama i marketingu. | Nema automatskih izvještaja ni vlasničkog portala. | P1 |
+| Listing syndication | Jedan izvor oglasa, mapiranje polja, eksterni ID, status, greške i retry. | Nema stvarnog slanja oglasa; postoji samo plan konektora. | P0 |
+| Transaction closing | Checkliste za ponudu, notara, uplatu, proviziju, primopredaju i arhivu. | Entiteti i specifikacije postoje; workflow UI ne postoji. | P1 |
+| Agency analytics | Izvori leadova, response time, conversion, starost oglasa, učinak agenata. | Nema izračuna iz stvarnih podataka. | P2 |
+
+### Šta treba dodati u ARHIPLUS OS
+
+1. Centralni inbox za web, e-mail, OLX/portale, WhatsApp Business i Meta leadove; svaki upit dobija izvor, vrijeme, kontakt, nekretninu, agenta i SLA.
+2. Lead router po području, tipu nekretnine, opterećenju agenta i radnom vremenu, uz ručno preuzimanje i eskalaciju.
+3. Action plans nakon upita, poziva, obilaska, ponude, isteka ugovora i propuštenog kontakta.
+4. Property dossier: vlasnici/suvlasnici, dokazi, katastarski podaci, mjerenja, mediji, historija cijena, nalozi, objave i aktivnosti.
+5. Buyer matching s tvrdim i ponderisanim kriterijima, objašnjenjem podudaranja i nepoznatim podacima.
+6. Owner reporting: odobreni PDF/e-mail izvještaji bez identiteta kupaca i internih bilješki.
+7. Media Studio: originali, batch obrada, AI korekcije, staging, video 9:16/16:9, voiceover, titlovi, tlocrti, 360/3D i QR.
+8. Portal publishing control tower: kanal-specifična polja, eksterni ID, status sinhronizacije, log, retry i ručni export fallback.
+9. Closing room: ponude/protuponude, odobrenja, notarski/finansijski checklist, provizija i primopredaja.
+10. Management cockpit: dnevni pregled, SLA, pipeline, listing age, agent workload, conversion i finansijski pipeline.
+
+### Portal integracije — potvrđeni status
+
+- OLX.ba objavljuje API dokumentaciju i listu eksternih integratora; direktan pristup i komercijalni uslovi moraju se potvrditi za Arhiplus.
+- Indomio dokumentuje REST/XML sinhronizaciju pojedinačnih oglasa gotovo u realnom vremenu; testne kredencijale daje podrška.
+- GoHome je pretraživač/indeksator portala i agencijskih stranica; prioritet je kvalitetan javni katalog i prijava stranice, ne pretpostavljeni upload API.
+- Pedra javno prikazuje API/medijske funkcije i pretplatničke limite; prije plaćanja treba pilot i provjera API scope-a, cijene i obrade podataka.
+
+### Izvori
+
+- Follow Up Boss: https://help.followupboss.com/hc/en-us/articles/4420145417495-Recommended-Action-Plans
+- Propertybase portal integrations: https://help.propertybase.com/hc/en-us/articles/203757446-Portal-Integration-Overview
+- Propertybase lead capture: https://help.propertybase.com/hc/en-us/articles/203549676-Capturing-Leads-from-Portals
+- Reapit: https://www.reapit.com/platform
+- HubSpot workflows: https://knowledge.hubspot.com/get-started/automate-your-processes
+- OLX API partners: https://api-documentation.olx.ba/partners
+- Indomio REST/XML: https://feed.indomio.com/docs/igr/in/get-start
+- Pedra: https://pedra.ai/ and https://pedra.ai/api-documentation
+- Matterport: https://matterport.com/industries/real-estate
+
+Ovo je komparativni pregled javno dokumentovanih funkcija i relevantnih platformi, ne tvrdnja da je pregledan svaki softver ili portal na svijetu. API pristup i komercijalni uslovi moraju se potvrditi prije izrade konektora.
