@@ -5,21 +5,22 @@ import {requireUser} from "@/lib/auth";
 
 const schema=z.object({
  id:z.string().optional(),
- type:z.enum(["AML_KYC","PERSONAL_DATA","SALES_PLAN"]),
+ type:z.enum(["AML_KYC","PERSONAL_DATA","SALES_PLAN","AGENCY_AML_RISK","AGENCY_AML_POLICY","AGENCY_AML_APPOINTMENT","AGENCY_AML_TRAINING","AGENCY_AML_INDICATORS","AGENCY_AML_CONTROL","AGENCY_PRIVACY_REGISTER","AGENCY_PRIVACY_POLICY"]),
  title:z.string().min(2),
  status:z.string().optional(),
  contactId:z.string().optional(),
  propertyId:z.string().optional(),
  mandateId:z.string().optional(),
  data:z.record(z.string(),z.any())
-}).refine(d=>!!(d.contactId||d.propertyId||d.mandateId),{message:"Dosje mora biti povezan s klijentom, nekretninom ili nalogom."});
+}).refine(d=>d.type.startsWith("AGENCY_")||!!(d.contactId||d.propertyId||d.mandateId),{message:"Dosje mora biti povezan s klijentom, nekretninom ili nalogom."});
 
 export async function GET(req:Request){
  try{
   await requireUser();
   const q=new URL(req.url).searchParams;
   const contactId=q.get("contactId"),propertyId=q.get("propertyId"),mandateId=q.get("mandateId");
-  const where={...(contactId?{contactId}:{}),...(propertyId?{propertyId}:{}),...(mandateId?{mandateId}:{})};
+  const global=q.get("global")==="1";
+  const where=global?{contactId:null,propertyId:null,mandateId:null}:{...(contactId?{contactId}:{}),...(propertyId?{propertyId}:{}),...(mandateId?{mandateId}:{})};
   const [workflows,checklists,mandates,documents]=await Promise.all([
    prisma.dossierWorkflow.findMany({where,orderBy:{updatedAt:"desc"}}),
    prisma.documentChecklist.findMany({where,orderBy:[{required:"desc"},{createdAt:"asc"}]}),
