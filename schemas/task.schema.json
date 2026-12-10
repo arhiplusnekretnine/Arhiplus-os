@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://arhiplus.local/schemas/task.schema.json",
+  "title":"Arhiplus task",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["id","title","department","status","priority","created_at"],
+  "properties":{
+    "id":{"type":"string","minLength":3,"maxLength":80},
+    "title":{"type":"string","minLength":1,"maxLength":240},
+    "description":{"type":"string","maxLength":5000},
+    "department":{"enum":["real_estate","project_bureau","shared","management"]},
+    "related_record_type":{"enum":["lead","contact","property","mandate","viewing","offer","transaction","bureau_project","contract","document","other"]},
+    "related_record_id":{"type":"string","maxLength":100},
+    "assignee_id":{"type":"string","maxLength":120},
+    "created_by":{"type":"string","maxLength":120},
+    "status":{"enum":["open","in_progress","waiting","blocked","completed","cancelled"]},
+    "priority":{"enum":["low","normal","high","urgent"]},
+    "due_at":{"type":"string","format":"date-time"},
+    "reminder_at":{"type":"string","format":"date-time"},
+    "completed_at":{"type":"string","format":"date-time"},
+    "completion_note":{"type":"string","maxLength":2000},
+    "created_at":{"type":"string","format":"date-time"}
+  }
+}
