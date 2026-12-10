@@ -23,7 +23,7 @@ This roadmap defines deliverables and exit criteria. A phase is not complete mer
 
 ## Phase 1 — CRM proof of fit
 - [ ] Install Frappe CRM in an isolated test environment.
-- [ ] Create fictional users/roles: management, agent, marketing, finance, bureau.
+- [ ] Create fictional users/roles: management, agent, marketing, finance.
 - [ ] Configure lead sources, assignment, pipeline stages, follow-up tasks, and notes.
 - [ ] Test duplicate handling and permissions.
 - [ ] Test backup and restore.
@@ -85,7 +85,7 @@ This roadmap defines deliverables and exit criteria. A phase is not complete mer
 
 ## Phase 7 — Finance and management
 - [ ] Select finance/accounting system after Bosnia and Herzegovina accounting/tax proof-of-fit.
-- [ ] Implement commission and project-fee pipeline reporting.
+- [ ] Implement commission and agency-fee pipeline reporting.
 - [ ] Implement invoice, expense, receivable and payment status workflow.
 - [ ] Implement management dashboards and overdue/risk alerts.
 - [ ] Validate reports against source records and accountant review.
