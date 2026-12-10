@@ -19,7 +19,7 @@ Selections beyond the first CRM proof-of-fit remain conditional on testing and l
 - Paperless-ngx Compose with PostgreSQL and Valkey, isolated internal network, local-only web port.
 - Activepieces Community Compose with PostgreSQL/pgvector and Redis, local-only web port and outbound connectivity for approved integrations.
 - Scripts to generate local secrets, start/status/stop the pilot, and fetch/start official Frappe CRM development files.
-- JSON Schemas for property, buyer requirement, viewing, offer event, handover, and bureau project.
+- JSON Schemas for property, buyer requirement, viewing, offer event, handover, project.
 - Workflow, role, document, AI prompt, reporting, and go-live specifications.
 - GitHub Actions validation workflow. A workflow file being committed does not mean its checks have run; runtime validation remains outstanding.
 
@@ -40,7 +40,7 @@ Dedicated Linux VPS after approval. Use pinned stable images, TLS, firewall, VPN
 ## Data domains
 - Shared: people, organizations, staff, tasks, documents, communications, audit events.
 - Real estate: properties, mandates, buyer requirements, viewings, offers, transactions, owner reports.
-- Project bureau: projects, phases, deliverables, consultants, reviews, costs, approvals.
+- real-estate agency: projects, phases, deliverables, consultants, reviews, costs, approvals.
 
 Every material property fact must have a source, verification date, responsible person, and verification status. Marketing uses only approved facts.
 
@@ -62,7 +62,7 @@ Use documented APIs, webhooks, and supported connectors. Each integration must h
 - Identity/SSO.
 - Document retention and backup policy.
 - Portal, email, WhatsApp, and social API access.
-- Final project-bureau system of record.
+- Final real-estate system of record.
 - Local privacy, AML/KYC, and records-retention requirements.
 
 These are deliberately deferred until the pilot provides evidence and the owner approves the costs and access.
