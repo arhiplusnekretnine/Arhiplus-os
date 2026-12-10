@@ -2,7 +2,6 @@
 
 ## Workspaces
 1. **Real estate:** enquiries, owners, buyers, properties, mandates, viewings, offers, transactions, handover.
-2. **Project bureau:** clients, projects, contracts, design stages, submissions, supervision, consultants, costs.
 3. **Shared:** organizations/people, staff, tasks, documents, communication history, reminders, management reporting.
 
 The two business lines share people and common services but keep their own pipelines, permissions, financial classifications, and reporting.
