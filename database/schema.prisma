@@ -92,7 +92,10 @@ model Contact {
   documents        DocumentRecord[]
   amlCases         AMLCase[]
   messages         Message[]
+  tasks            Task[]
   savedSearches    SavedSearch[]
+  amlReviews       AMLCase[] @relation("AMLReviewer")
+  requestedApprovals Approval[] @relation("ApprovalRequester")
   @@index([displayName])
   @@index([city])
 }
@@ -106,7 +109,8 @@ model ContactChannel {
   isPrimary  Boolean  @default(false)
   verifiedAt DateTime?
   contact    Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
-  @@unique([kind, normalized])
+  @@unique([contactId, kind, normalized])
+  @@index([normalized])
   @@index([contactId])
 }
 
@@ -309,6 +313,7 @@ model Task {
   assignee    User?        @relation("TaskAssignee", fields: [assigneeId], references: [id])
   creator     User?        @relation("TaskCreator", fields: [creatorId], references: [id])
   lead        Lead?        @relation(fields: [leadId], references: [id])
+  contact     Contact? @relation(fields: [contactId], references: [id])
   @@index([assigneeId, status, dueAt])
 }
 
@@ -414,6 +419,7 @@ model AMLCase {
   evidenceRefs Json?
   notes       String?
   contact     Contact  @relation(fields: [contactId], references: [id])
+  reviewer    User?    @relation("AMLReviewer", fields: [reviewerId], references: [id])
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
@@ -498,10 +504,12 @@ model Approval {
   status      ApprovalStatus @default(PENDING)
   requestedBy String
   actorId     String?
+  requestedBy String
   reason      String?
   createdAt   DateTime       @default(now())
   decidedAt   DateTime?
   actor       User?          @relation("ApprovalActor", fields: [actorId], references: [id])
+  requester   User           @relation("ApprovalRequester", fields: [requestedBy], references: [id])
   @@index([subjectType, subjectId, status])
 }
 
@@ -529,6 +537,7 @@ model CommissionPolicy {
   effectiveTo DateTime?
   approvedBy  String?
   createdAt   DateTime @default(now())
+  records     CommissionRecord[]
 }
 
 model CommissionRecord {
@@ -544,6 +553,7 @@ model CommissionRecord {
   invoiceRef    String?
   paidAt        DateTime?
   transaction   Transaction @relation(fields: [transactionId], references: [id])
+  policy        CommissionPolicy @relation(fields: [policyId], references: [id])
   createdAt     DateTime @default(now())
 }
 
