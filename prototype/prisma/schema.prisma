@@ -250,6 +250,7 @@ model Mandate {
  endDate DateTime
  signedAt DateTime?
  status String @default("DRAFT")
+ documents DocumentRecord[]
  contact Contact @relation(fields:[contactId],references:[id])
  property Property @relation(fields:[propertyId],references:[id])
 }
