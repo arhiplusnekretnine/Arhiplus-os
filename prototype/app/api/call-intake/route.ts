@@ -23,11 +23,11 @@ export async function POST(req:Request){
    let contactId=d.contactId||null;
    if(!contactId && (d.firstName||d.lastName||d.phone)){
     if(!d.firstName?.trim()) throw new Error("Za novi kontakt unesi ime.");
-    const normalized=d.phone?.replace(/\\D/g,"");
+    const normalized=d.phone?.replace(/\D/g,"");
     const existing=normalized?await tx.contact.findFirst({where:{channels:{some:{kind:"PHONE",normalized}}}}):null;
     if(existing) contactId=existing.id;
     else {
-     const c=await tx.contact.create({data:{firstName:d.firstName.trim(),lastName:(d.lastName||"").trim(),displayName:[d.firstName.trim(),(d.lastName||"").trim()].filter(Boolean).join(" "),contactType:"PERSON",roles:d.intent==="BUY"?["BUYER"]:d.intent==="SELL"?["SELLER"]:d.intent==="LANDLORD"?["LANDLORD"]:[],source:d.source,channels:normalized?{create:[{kind:"PHONE",value:d.phone!,normalized,isPrimary:true}]}:undefined}});
+     const c=await tx.contact.create({data:{firstName:d.firstName.trim(),lastName:(d.lastName||"").trim(),displayName:[d.firstName.trim(),(d.lastName||"").trim()].filter(Boolean).join(" "),contactType:"PERSON",roles:d.intent==="BUY"?["BUYER"]:d.intent==="SELL"?["SELLER"]:d.intent==="LANDLORD"?["LANDLORD"]:[],source:d.source,channels:{create:[...(normalized?[{kind:"PHONE",value:d.phone!,normalized,isPrimary:true}]:[]),...(d.email?[{kind:"EMAIL",value:d.email,normalized:d.email.toLowerCase(),isPrimary:!normalized}]:[])]}}});
      contactId=c.id;
     }
    }
