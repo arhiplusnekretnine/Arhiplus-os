@@ -41,6 +41,8 @@ model User {
   auditEvents    AuditEvent[]
   mandates       Mandate[]   @relation("MandateAgent")
   viewings       Viewing[]
+  amlReviews     AMLCase[]   @relation("AMLReviewer")
+  requestedApprovals Approval[] @relation("ApprovalRequester")
 }
 
 model Organization {
@@ -94,8 +96,6 @@ model Contact {
   messages         Message[]
   tasks            Task[]
   savedSearches    SavedSearch[]
-  amlReviews       AMLCase[] @relation("AMLReviewer")
-  requestedApprovals Approval[] @relation("ApprovalRequester")
   @@index([displayName])
   @@index([city])
 }
@@ -504,7 +504,6 @@ model Approval {
   status      ApprovalStatus @default(PENDING)
   requestedBy String
   actorId     String?
-  requestedBy String
   reason      String?
   createdAt   DateTime       @default(now())
   decidedAt   DateTime?
