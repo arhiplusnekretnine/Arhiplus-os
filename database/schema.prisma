@@ -92,6 +92,7 @@ model Contact {
   documents        DocumentRecord[]
   amlCases         AMLCase[]
   messages         Message[]
+  savedSearches    SavedSearch[]
   @@index([displayName])
   @@index([city])
 }
