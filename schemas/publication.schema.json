@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://arhiplus.local/schemas/publication.schema.json",
+  "title":"Marketing publication",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["id","channel","content_type","related_property_id","status","requires_human_approval"],
+  "properties":{
+    "id":{"type":"string","minLength":3,"maxLength":80},
+    "channel":{"enum":["website","olx","gohome","nekretnine_ba","indomio","bh_nekretnine","facebook","instagram","other"]},
+    "content_type":{"enum":["property_listing","company_post","campaign","story","video","other"]},
+    "related_property_id":{"type":"string","maxLength":100},
+    "content_version":{"type":"integer","minimum":1},
+    "approved_fact_set_version":{"type":"string","maxLength":80},
+    "status":{"enum":["draft","review","approved","scheduled","published","failed","withdrawn"]},
+    "requires_human_approval":{"const":true},
+    "approved_by":{"type":"string","maxLength":120},
+    "approved_at":{"type":"string","format":"date-time"},
+    "scheduled_at":{"type":"string","format":"date-time"},
+    "published_at":{"type":"string","format":"date-time"},
+    "external_reference":{"type":"string","maxLength":200},
+    "campaign_budget_bam":{"type":"number","minimum":0},
+    "notes":{"type":"string","maxLength":2000}
+  }
+}
