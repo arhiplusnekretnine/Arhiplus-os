@@ -4,7 +4,7 @@
 An internal assistant that helps staff across the agency and project bureau. It is not an autonomous agent with authority to make business, legal or financial decisions.
 
 ## Enquiry assistant
-- Classify incoming enquiry: owner, buyer, tenant, seller, bureau project, supplier or other.
+- Classify incoming enquiry: owner, buyer, tenant, seller, supplier or other.
 - Extract contact details, preferred channel, location, budget, property type and requested action.
 - Preserve original message and show extracted values separately.
 - Suggest duplicate records and responsible staff.
@@ -22,12 +22,6 @@ An internal assistant that helps staff across the agency and project bureau. It 
 - Suggest CRM links but never attach restricted documents automatically.
 - Extract fields into a review screen with page/source reference and confidence.
 - Never decide whether identity, ownership, permit or AML evidence is legally sufficient.
-
-## Bureau assistant
-- Summarize project correspondence, design comments and revision history.
-- Extract deliverables, deadlines, authority responses and action items.
-- Draft status reports and meeting minutes with source links.
-- Never certify design compliance, structural safety, permit status or professional responsibility.
 
 ## Media and marketing assistant
 - Generate captions, alt text, video scripts, listing layouts and publication variants.
