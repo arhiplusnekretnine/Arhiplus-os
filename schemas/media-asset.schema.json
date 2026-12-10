@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://arhiplus.local/schemas/media-asset.schema.json",
+  "title":"Property and project media asset",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["id","asset_type","original_archive_id","created_at","rights_status","publication_status"],
+  "properties":{
+    "id":{"type":"string","minLength":3,"maxLength":80},
+    "asset_type":{"enum":["photo","video","floor_plan","render","scan","other"]},
+    "original_archive_id":{"type":"string","minLength":1,"maxLength":160},
+    "derived_archive_ids":{"type":"array","items":{"type":"string"}},
+    "related_record_type":{"enum":["property","bureau_project","company","other"]},
+    "related_record_id":{"type":"string","maxLength":100},
+    "captured_at":{"type":"string","format":"date-time"},
+    "captured_by":{"type":"string","maxLength":120},
+    "rights_status":{"enum":["unknown","company_owned","licensed","owner_permission_recorded","restricted","expired"]},
+    "permission_document_id":{"type":"string","maxLength":120},
+    "edit_status":{"enum":["original_only","queued","in_progress","review_required","approved","rejected"]},
+    "publication_status":{"enum":["not_approved","approved_internal","approved_selected_channels","published","withdrawn"]},
+    "approved_by":{"type":"string","maxLength":120},
+    "created_at":{"type":"string","format":"date-time"},
+    "notes":{"type":"string","maxLength":2000}
+  }
+}
