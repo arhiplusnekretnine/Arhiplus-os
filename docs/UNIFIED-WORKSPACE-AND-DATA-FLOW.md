@@ -9,7 +9,7 @@ One internal entry point for Arhiplus d.o.o. Mostar, while each mature applicati
 |---|---|---|
 | Enquiries, contacts, sales activities | Frappe CRM proof-of-fit | Field mapping, lead sources, property/buyer workflows |
 | Property facts and mandates | CRM plus approved Arhiplus extension if needed | Verified-fact register, mandate lifecycle, matching |
-| Accounting | ERPNext only after local accounting/tax proof-of-fit; otherwise accountant's system | Commission and project-fee reporting, approval rules |
+| Accounting | ERPNext only after local accounting/tax proof-of-fit; otherwise accountant's system | Commission and agency-fee reporting, approval rules |
 | Original files and OCR | Paperless-ngx pilot | Taxonomy, record links, restricted classes, retention |
 | Workflow automation | Activepieces Community pilot | Approved triggers, idempotency, retries, kill switch |
 | Internal launch page | Homepage | Links and service health only |
