@@ -40,7 +40,7 @@ const defaults:Record<string,R>={
 };
 export default function CompliancePage(){
  const [active,setActive]=useState(modules[0].id),[forms,setForms]=useState<R>({...defaults}),[ids,setIds]=useState<R>({}),[busy,setBusy]=useState(false),[error,setError]=useState(""),[message,setMessage]=useState("");
- useEffect(()=>{(async()=>{try{const r=await fetch("/api/preparation?global=1");const j=await r.json();if(!r.ok)throw Error(j.error);const f={...defaults},m={};for(const row of j.workflows||[]){f[row.type]={...f[row.type],...row.data};m[row.type]=row.id}setForms(f);setIds(m)}catch(e:any){setError(e.message)}})()},[]);
+ useEffect(()=>{(async()=>{try{const r=await fetch("/api/preparation?global=1");const j=await r.json();if(!r.ok)throw Error(j.error);const f:R={...defaults},m:R={};for(const row of j.workflows||[]){f[row.type]={...(f[row.type]||{}),...row.data};m[row.type]=row.id}setForms(f);setIds(m)}catch(e:any){setError(e.message)}})()},[]);
  const module=modules.find(x=>x.id===active)!;const data=forms[active]||{};
  const set=(key:string,value:string)=>setForms((old:R)=>({...old,[active]:{...old[active],[key]:value}}));
  const save=async()=>{setBusy(true);setError("");setMessage("");try{const r=await fetch("/api/preparation",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:ids[active],type:active,title:module.title,data})});const j=await r.json();if(!r.ok)throw Error(j.error);setIds((old:R)=>({...old,[active]:j.id}));setMessage("Obrazac je sačuvan u centralnom dosjeu usklađenosti Arhiplus-a.");}catch(e:any){setError(e.message)}finally{setBusy(false)}};
