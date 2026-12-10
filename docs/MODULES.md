@@ -80,3 +80,21 @@ No public registration. Client portal deferred.
 
 ## 14. AI boundaries
 AI can extract, summarize, classify, draft, match and recommend. It must label facts, inferences, missing information, source and verification date. Human approval remains mandatory for contracts/legal statements, AML determinations, paid ads, sensitive owner reports, viewings, prices, offers, negotiations, signatures and financial commitments.
+
+
+## 15. Additional structured records
+The following JSON Schemas define integration-ready metadata contracts:
+- Contact and organization: `schemas/contact.schema.json`.
+- Brokerage mandate: `schemas/brokerage-mandate.schema.json`.
+- Contract register metadata: `schemas/contract.schema.json`.
+- Task and reminder: `schemas/task.schema.json`.
+- Photo/video/media asset lineage: `schemas/media-asset.schema.json`.
+- Marketing publication and approval: `schemas/publication.schema.json`.
+- Document archive metadata: `schemas/document-record.schema.json`.
+
+These are data contracts, not a deployed database or user interface. The archive binary remains in the document system; restricted identity/AML content must not be copied into ordinary CRM fields.
+
+## 16. Media production and distribution
+Original media is immutable. Derivatives reference their source and carry rights, edit, and publication states. Photo/video editing must not misrepresent property condition or dimensions. AI staging and inferred 3D are illustrative unless verified against measured plans. See [media workflow](MEDIA-WORKFLOW.md).
+
+One approved fact set feeds channel-specific publication drafts. Every channel remains disabled until its official integration method and terms are confirmed. See [portal publishing plan](PORTAL-PUBLISHING-PLAN.md).
