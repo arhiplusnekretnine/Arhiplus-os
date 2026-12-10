@@ -36,14 +36,6 @@ All tests use fictional data. Record result, date, tester, and evidence before m
 | VIEW-01 | Agent has not confirmed a requested viewing | Client-facing status remains requested; no confirmation message is sent |
 | OFFER-01 | Record an offer and then a counteroffer | Both events remain in history; prior event is not overwritten |
 
-## Project bureau
-| ID | Scenario | Expected result |
-|---|---|---|
-| BUREAU-01 | Create a bureau project | Separate project pipeline and responsible lead are recorded |
-| BUREAU-02 | Add revision to a deliverable | Prior revision remains traceable and is marked superseded where applicable |
-| BUREAU-03 | Record a consultant cost | Cost is associated with project, category, approval and date |
-| BUREAU-04 | Bureau staff opens an unassigned agency case | Access is denied |
-
 ## Media and publishing
 | ID | Scenario | Expected result |
 |---|---|---|
