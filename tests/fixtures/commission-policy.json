@@ -1,0 +1,14 @@
+{
+  "policy_id": "commission-current-test",
+  "currency": "BAM",
+  "ordinary_rate": 0.03,
+  "exclusive_rate": 0.03,
+  "vat_applicable": true,
+  "vat_rate": 0.17,
+  "valid_from": "2026-01-01",
+  "valid_until": null,
+  "status": "active",
+  "approved_by": "management-test",
+  "approved_at": "2026-01-01T09:00:00Z",
+  "notes": "Fictional test fixture reflecting the currently documented company policy."
+}
