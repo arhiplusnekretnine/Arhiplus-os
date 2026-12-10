@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arhiplus.example/schemas/commission-policy.schema.json",
+  "title": "Arhiplus Commission Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["policy_id", "currency", "ordinary_rate", "exclusive_rate", "vat_applicable", "valid_from", "status"],
+  "properties": {
+    "policy_id": {"type": "string", "minLength": 3},
+    "currency": {"const": "BAM"},
+    "ordinary_rate": {"type": "number", "minimum": 0, "maximum": 1},
+    "exclusive_rate": {"type": "number", "minimum": 0, "maximum": 1},
+    "vat_applicable": {"type": "boolean"},
+    "vat_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "valid_from": {"type": "string", "format": "date"},
+    "valid_until": {"type": ["string", "null"], "format": "date"},
+    "status": {"enum": ["draft", "active", "superseded", "withdrawn"]},
+    "approved_by": {"type": ["string", "null"]},
+    "approved_at": {"type": ["string", "null"], "format": "date-time"},
+    "notes": {"type": ["string", "null"]}
+  }
+}
