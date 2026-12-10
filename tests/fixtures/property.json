@@ -1,0 +1,39 @@
+{
+  "internal_id": "PROPERTY-DEMO-001",
+  "listing_reference": "DEMO-001",
+  "property_type": "apartment",
+  "status": "draft",
+  "address": {
+    "locality": "Primjer Naselje",
+    "municipality": "Mostar",
+    "country": "BA"
+  },
+  "areas": [
+    {
+      "kind": "net",
+      "value": 62,
+      "unit": "m2",
+      "measurement_method": "fictional demo",
+      "source": "demo_fixture"
+    }
+  ],
+  "features": {
+    "rooms": 2.5,
+    "bedrooms": 1,
+    "floor": 2,
+    "has_elevator": false
+  },
+  "commercial": {
+    "asking_price": 180000,
+    "currency": "BAM",
+    "mandate_type": "ordinary",
+    "publication_approved": false
+  },
+  "verification": [
+    {
+      "field": "area",
+      "status": "unverified",
+      "source": "demo_fixture"
+    }
+  ]
+}
