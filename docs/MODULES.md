@@ -40,16 +40,10 @@ Append-only event history: offer/counteroffer amount, currency, date/time, party
 ## 6. Sale, handover and commission
 Checklist includes accepted offer, identity/document checklist, notary coordination, payment evidence, commission invoice/status, keys, meter readings, condition/photos, handover record, signatures, final documents, archive completion and follow-up reminders. Commission percentage is configurable and effective-dated; current management policy is 3% + PDV for ordinary and exclusive brokerage until formally changed.
 
-## 7. Project bureau
-Separate pipeline: Lead → Offer → Contract → Survey/inputs → Concept → Main design → Reviews/revisions → Approvals/submissions → Supervision/implementation → Handover → Archive.
-
-Project record: client, site/location, parcel, project type, contract, scope, responsible architect/engineer, collaborators, deliverables, revision history, authorities/approvals, milestones, hours/costs, invoices/payment status, risks and correspondence. Keep project-bureau access and financial reporting separate from agency records where appropriate.
-
 ## 8. Document archive
 Paperless-ngx stores originals and OCR. Document taxonomy proposal:
 - Agency: brokerage agreement, owner authorization, property evidence, buyer requirement, viewing record, offer, sale/notary pack, handover, invoice.
 - AML/KYC: identity evidence, beneficial owner evidence, risk assessment, source-of-funds evidence, internal review and reporting record.
-- Bureau: project contract, design brief, survey/geodetic input, architectural/engineering drawings, revision, approval, supervision report, consultant deliverable, invoice, handover.
 - Corporate: licenses, policies, staff, suppliers, insurance, tax/accounting records.
 
 Do not treat this taxonomy as a legally complete AML checklist. Local obligations, access rules, and retention periods require qualified review.
@@ -65,7 +59,6 @@ Separate company-brand marketing from property marketing. Content is generated f
 
 ## 12. Management reporting
 Agency: leads by source, conversion, active mandates, listing age, inquiries, viewings, offers, sales, commission pipeline and overdue tasks.
-Bureau: projects by stage, deadlines, deliverables, hours/costs, invoices and risk.
 Owner reports must hide buyer identities and sensitive internal notes; responsible agent approves before sending.
 
 ## 13. Roles
@@ -73,7 +66,6 @@ Owner reports must hide buyer identities and sensitive internal notes; responsib
 - Agent: assigned agency records, viewings, offers and owner updates.
 - Marketing: approved listing/company assets and publishing.
 - Finance: invoices, commission/payment status, restricted financial records.
-- Bureau staff: assigned bureau projects and deliverables.
 - System administrator: technical configuration; no routine business approval by virtue of admin access.
 
 No public registration. Client portal deferred.
