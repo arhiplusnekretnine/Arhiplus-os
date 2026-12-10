@@ -1,0 +1,14 @@
+{
+  "approval_id": "approval-test-001",
+  "action_type": "publish_listing",
+  "record_type": "property",
+  "record_id": "property-test-001",
+  "status": "pending",
+  "requested_by": "agent-test-01",
+  "requested_at": "2026-12-10T12:00:00Z",
+  "reviewed_by": null,
+  "reviewed_at": null,
+  "decision_note": null,
+  "expires_at": null,
+  "payload_hash": "fictional-hash-001"
+}
