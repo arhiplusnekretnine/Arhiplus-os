@@ -40,6 +40,8 @@ The project is in **local pilot preparation**. Homepage, Paperless-ngx and Activ
 ## Project documents
 - [Business requirements](docs/REQUIREMENTS.md)
 - [Feature preview](prototype/README.md)
+- [Global portal and media platform research](docs/GLOBAL-PLATFORM-RESEARCH.md)
+- [Application completion and production requirements](docs/APP-COMPLETION-PLAN.md)
 - [Feature suggestions](docs/PRODUCT-ENHANCEMENTS.md)
 - [Complete feature matrix](docs/FEATURE-COMPLETENESS-MATRIX.md)
 - [Implementation backlog and exit gates](docs/IMPLEMENTATION-BACKLOG.md)
