@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://arhiplus.local/schemas/document-record.schema.json",
+  "title":"Document archive metadata",
+  "description":"No document binary, identity number, or sensitive document contents belong in this metadata record or Git.",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["id","document_class","archive_reference","access_class","verification_status","created_at"],
+  "properties":{
+    "id":{"type":"string","minLength":3,"maxLength":80},
+    "document_class":{"enum":["brokerage_agreement","owner_authorization","property_evidence","buyer_requirement","viewing_record","offer","sale_pack","handover","bureau_contract","design_deliverable","approval","supervision_report","invoice","corporate","aml_restricted","other"]},
+    "archive_reference":{"type":"string","minLength":1,"maxLength":200},
+    "related_record_type":{"enum":["contact","property","mandate","viewing","offer","transaction","bureau_project","contract","other"]},
+    "related_record_id":{"type":"string","maxLength":100},
+    "document_date":{"type":"string","format":"date"},
+    "received_at":{"type":"string","format":"date-time"},
+    "correspondent_id":{"type":"string","maxLength":120},
+    "access_class":{"enum":["standard","restricted","aml_restricted","management_only"]},
+    "verification_status":{"enum":["unreviewed","metadata_checked","content_verified","disputed","superseded"]},
+    "retention_policy_reference":{"type":"string","maxLength":120},
+    "created_at":{"type":"string","format":"date-time"},
+    "verified_by":{"type":"string","maxLength":120},
+    "notes":{"type":"string","maxLength":2000}
+  }
+}
