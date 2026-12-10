@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arhiplus.local/schemas/contact.schema.json",
+  "title": "Arhiplus contact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "contact_type", "display_name", "created_at", "record_status"],
+  "properties": {
+    "id": {"type":"string","minLength":3,"maxLength":80},
+    "contact_type": {"enum":["person","organization"]},
+    "display_name": {"type":"string","minLength":1,"maxLength":200},
+    "first_name": {"type":"string","maxLength":100},
+    "last_name": {"type":"string","maxLength":100},
+    "organization_name": {"type":"string","maxLength":200},
+    "email": {"type":"string","format":"email","maxLength":254},
+    "phone": {"type":"string","maxLength":40},
+    "preferred_language": {"enum":["bs","hr","sr","en","other"]},
+    "preferred_channel": {"enum":["phone","email","whatsapp","sms","in_person","other"]},
+    "consent_status": {"enum":["not_recorded","given","withdrawn","not_required_pending_review"]},
+    "consent_recorded_at": {"type":"string","format":"date-time"},
+    "source": {"type":"string","maxLength":120},
+    "assigned_to": {"type":"string","maxLength":120},
+    "record_status": {"enum":["active","inactive","duplicate_review","archived"]},
+    "created_at": {"type":"string","format":"date-time"},
+    "updated_at": {"type":"string","format":"date-time"},
+    "notes": {"type":"string","maxLength":4000}
+  },
+  "allOf": [
+    {"if":{"properties":{"contact_type":{"const":"person"}},"required":["contact_type"]},"then":{"required":["first_name","last_name"]}},
+    {"if":{"properties":{"contact_type":{"const":"organization"}},"required":["contact_type"]},"then":{"required":["organization_name"]}}
+  ]
+}
