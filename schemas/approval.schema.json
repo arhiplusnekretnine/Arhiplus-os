@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arhiplus.example/schemas/approval.schema.json",
+  "title": "Arhiplus Human Approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["approval_id", "action_type", "record_type", "record_id", "status", "requested_by", "requested_at"],
+  "properties": {
+    "approval_id": {"type": "string", "minLength": 3},
+    "action_type": {"enum": ["publish_listing", "publish_company_content", "paid_advertising", "send_sensitive_message", "confirm_viewing", "change_price", "send_offer", "accept_offer", "issue_contract", "submit_legal_document", "issue_invoice", "record_payment", "export_restricted_data", "other"]},
+    "record_type": {"type": "string", "minLength": 2},
+    "record_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["draft", "pending", "approved", "rejected", "cancelled", "expired"]},
+    "requested_by": {"type": "string", "minLength": 1},
+    "requested_at": {"type": "string", "format": "date-time"},
+    "reviewed_by": {"type": ["string", "null"]},
+    "reviewed_at": {"type": ["string", "null"], "format": "date-time"},
+    "decision_note": {"type": ["string", "null"]},
+    "expires_at": {"type": ["string", "null"], "format": "date-time"},
+    "payload_hash": {"type": ["string", "null"], "description": "Hash of the exact approved draft/payload; execution must verify it has not changed."}
+  }
+}
