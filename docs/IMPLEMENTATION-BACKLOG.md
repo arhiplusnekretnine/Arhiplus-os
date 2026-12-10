@@ -70,7 +70,7 @@ Exit: each enabled channel passes end-to-end test and can be disabled/rolled bac
 
 ## P6 — Finance, reports and management
 - [ ] Select finance/accounting system after Bosnia and Herzegovina accounting/tax proof-of-fit.
-- [ ] Implement commission and project-fee pipeline reporting.
+- [ ] Implement commission  pipeline reporting.
 - [ ] Implement invoice, expense, receivable and payment status workflow.
 - [ ] Implement management dashboards and overdue/risk alerts.
 - [ ] Validate reports against source records and accountant review.
