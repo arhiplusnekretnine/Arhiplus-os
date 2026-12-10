@@ -2,7 +2,7 @@
 
 **Central operating system for Arhiplus d.o.o. Mostar.**
 
-The goal is one controlled workspace for the real-estate agency , built by integrating proven software and adding only the Arhiplus-specific workflows that are genuinely missing.
+The goal is one controlled workspace for the real-estate agency, built by integrating proven software and adding only the Arhiplus-specific workflows that are genuinely missing.
 
 ## Current status
 
@@ -15,14 +15,18 @@ The project is in **local pilot preparation**. Homepage, Paperless-ngx and Activ
 - Paperless-ngx is the planned document archive/OCR evaluation.
 - Activepieces Community is the planned automation evaluation.
 - Homepage is a navigation page only; it is not a security boundary or SSO.
-- Evaluate ERPNext for bureau project/finance needs only after proof-of-fit.
 - Move to a secured Linux VPS only after acceptance tests and explicit hosting approval.
 
 ## Business areas
 - Real estate: enquiries, owners, buyers, properties, mandates, viewings, offers, negotiations, sales, commissions, reporting.
--  clients, projects, contracts, design stages, deliverables, supervision, consultants, costs, approvals.
 - Shared: contacts, documents, tasks, communications, staff, reminders, management reporting.
 - Public web and property catalogue, media studio, AI assistant, marketing and channel integrations are specified but not yet implemented.
+
+## Visual preview
+
+![Arhiplus OS dashboard preview](docs/preview-dashboard.svg)
+
+[Open interactive HTML prototype source](prototype/index.html) · [Preview instructions](prototype/README.md)
 
 ## Non-negotiable safeguards
 - No public self-registration.
