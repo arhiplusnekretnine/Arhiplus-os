@@ -1,0 +1,588 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole { MANAGEMENT AGENT MARKETING FINANCE ADMIN }
+enum RecordStatus { ACTIVE INACTIVE ARCHIVED }
+enum LeadStage { NEW CONTACT_ATTEMPTED CONTACTED QUALIFIED REQUIREMENT_CAPTURED MATCHING VIEWING OFFER NEGOTIATION WON LOST ARCHIVED }
+enum PropertyStatus { DRAFT VERIFYING ACTIVE RESERVED SOLD RENTED WITHDRAWN ARCHIVED }
+enum MandateStatus { DRAFT ACTIVE SIGNED EXPIRED TERMINATED ARCHIVED }
+enum TaskStatus { OPEN IN_PROGRESS WAITING DONE CANCELLED }
+enum TaskPriority { LOW NORMAL HIGH URGENT }
+enum ViewingStatus { REQUESTED PROPOSED CONFIRMED COMPLETED CANCELLED NO_SHOW }
+enum OfferStatus { RECEIVED UNDER_REVIEW COUNTEROFFER ACCEPTED REJECTED EXPIRED WITHDRAWN }
+enum DocumentStatus { MISSING RECEIVED REVIEW APPROVED REJECTED EXPIRED }
+enum PublicationStatus { DRAFT PENDING_APPROVAL APPROVED QUEUED PUBLISHED UPDATE_PENDING WITHDRAW_PENDING UNPUBLISHED ERROR }
+enum ApprovalStatus { PENDING APPROVED REJECTED CANCELLED }
+enum IntegrationStatus { NOT_RESEARCHED RESEARCHED ACCESS_REQUEST_REQUIRED CONFIG_READY SANDBOX_TEST ACTIVE BLOCKED DISABLED }
+enum TransactionStatus { OPEN UNDER_CONTRACT COMPLETED CANCELLED ARCHIVED }
+enum FactVerification { UNVERIFIED OWNER_STATED DOCUMENT_SUPPORTED INDEPENDENTLY_VERIFIED DISPUTED OUTDATED }
+
+model User {
+  id             String      @id @default(cuid())
+  email          String      @unique
+  name           String
+  passwordHash   String?
+  role           UserRole    @default(AGENT)
+  isActive       Boolean     @default(true)
+  mfaEnabled     Boolean     @default(false)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  assignedLeads  Lead[]      @relation("LeadAssignee")
+  assignedTasks  Task[]      @relation("TaskAssignee")
+  createdTasks   Task[]      @relation("TaskCreator")
+  activities     Activity[]
+  approvals      Approval[]  @relation("ApprovalActor")
+  auditEvents    AuditEvent[]
+  mandates       Mandate[]   @relation("MandateAgent")
+  viewings       Viewing[]
+}
+
+model Organization {
+  id          String   @id @default(cuid())
+  name        String
+  legalName   String?
+  taxNumber   String?
+  email       String?
+  phone       String?
+  address     String?
+  city        String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  contacts    ContactOrganization[]
+}
+
+model Contact {
+  id               String      @id @default(cuid())
+  firstName        String
+  lastName         String
+  displayName      String
+  contactType      String      @default("PERSON")
+  roles            String[]
+  preferredChannel String?
+  preferredLanguage String?
+  source           String?
+  consentMarketing Boolean     @default(false)
+  consentAt        DateTime?
+  doNotContact     Boolean     @default(false)
+  address          String?
+  city             String?
+  country          String      @default("BA")
+  privateNotes     String?
+  status           RecordStatus @default(ACTIVE)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  channels         ContactChannel[]
+  organizations    ContactOrganization[]
+  properties       Property[]  @relation("PrimaryPropertyContact")
+  mandates         Mandate[]
+  leads            Lead[]
+  requirements     BuyerRequirement[]
+  activities       Activity[]
+  viewings         Viewing[]
+  offers           Offer[]
+  buyerTransactions Transaction[] @relation("BuyerTransactionContact")
+  sellerTransactions Transaction[] @relation("SellerTransactionContact")
+  documents        DocumentRecord[]
+  amlCases         AMLCase[]
+  messages         Message[]
+  @@index([displayName])
+  @@index([city])
+}
+
+model ContactChannel {
+  id         String   @id @default(cuid())
+  contactId  String
+  kind       String
+  value      String
+  normalized String
+  isPrimary  Boolean  @default(false)
+  verifiedAt DateTime?
+  contact    Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  @@unique([kind, normalized])
+  @@index([contactId])
+}
+
+model ContactOrganization {
+  contactId      String
+  organizationId String
+  title          String?
+  isPrimary      Boolean @default(false)
+  contact        Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  @@id([contactId, organizationId])
+}
+
+model Property {
+  id                 String         @id @default(cuid())
+  reference          String         @unique
+  title              String
+  propertyType       String
+  transactionType    String
+  status             PropertyStatus @default(DRAFT)
+  country            String         @default("BA")
+  municipality       String?
+  city               String
+  locality           String?
+  address            String?
+  latitude           Decimal?       @db.Decimal(10,7)
+  longitude          Decimal?       @db.Decimal(10,7)
+  cadastralMunicipality String?
+  parcelReference    String?
+  areaNetM2          Decimal?       @db.Decimal(12,2)
+  areaGrossM2        Decimal?       @db.Decimal(12,2)
+  landAreaM2         Decimal?       @db.Decimal(12,2)
+  rooms              Decimal?       @db.Decimal(4,1)
+  floor              String?
+  yearBuilt          Int?
+  condition          String?
+  heating            String?
+  utilities          Json?
+  features           Json?
+  askingPrice        Decimal?       @db.Decimal(16,2)
+  currency           String         @default("BAM")
+  publicDescription  String?
+  internalNotes      String?
+  primaryContactId   String?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  primaryContact     Contact?       @relation("PrimaryPropertyContact", fields: [primaryContactId], references: [id])
+  facts              PropertyFact[]
+  mandates           Mandate[]
+  leads              Lead[]
+  requirements       RequirementMatch[]
+  media              MediaAsset[]
+  viewings           Viewing[]
+  offers             Offer[]
+  transactions       Transaction[]
+  documents          DocumentRecord[]
+  publications       Publication[]
+  activities         Activity[]
+  @@index([city, propertyType, status])
+  @@index([askingPrice])
+}
+
+model PropertyFact {
+  id              String           @id @default(cuid())
+  propertyId      String
+  key             String
+  value           Json
+  sourceType      String
+  sourceReference String?
+  verification    FactVerification @default(UNVERIFIED)
+  verifiedBy      String?
+  verifiedAt      DateTime?
+  expiresAt       DateTime?
+  property        Property         @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  @@index([propertyId, key])
+}
+
+model Mandate {
+  id             String        @id @default(cuid())
+  contractNumber String        @unique
+  contactId      String
+  propertyId     String
+  agentId        String
+  type           String
+  exclusive      Boolean       @default(false)
+  commissionPct  Decimal       @default(3) @db.Decimal(5,2)
+  vatPct         Decimal       @default(17) @db.Decimal(5,2)
+  startDate      DateTime
+  endDate        DateTime
+  signedAt       DateTime?
+  status         MandateStatus @default(DRAFT)
+  terminationReason String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  contact        Contact       @relation(fields: [contactId], references: [id])
+  property       Property      @relation(fields: [propertyId], references: [id])
+  agent          User          @relation("MandateAgent", fields: [agentId], references: [id])
+  documents      DocumentRecord[]
+  @@index([status, endDate])
+}
+
+model BuyerRequirement {
+  id             String   @id @default(cuid())
+  contactId      String
+  title          String?
+  propertyTypes  String[]
+  locations      Json
+  budgetMin      Decimal? @db.Decimal(16,2)
+  budgetMax      Decimal? @db.Decimal(16,2)
+  currency       String   @default("BAM")
+  areaMinM2      Decimal? @db.Decimal(12,2)
+  areaMaxM2      Decimal? @db.Decimal(12,2)
+  roomsMin       Decimal? @db.Decimal(4,1)
+  mustHave       Json?
+  excluded       Json?
+  timing         String?
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  contact        Contact  @relation(fields: [contactId], references: [id])
+  matches        RequirementMatch[]
+}
+
+model RequirementMatch {
+  requirementId String
+  propertyId    String
+  score         Decimal? @db.Decimal(5,2)
+  matchType     String
+  explanation   Json
+  reviewedBy    String?
+  reviewedAt    DateTime?
+  requirement   BuyerRequirement @relation(fields: [requirementId], references: [id], onDelete: Cascade)
+  property      Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  @@id([requirementId, propertyId])
+}
+
+model Lead {
+  id             String    @id @default(cuid())
+  title          String
+  source         String
+  sourceExternalId String?
+  stage          LeadStage @default(NEW)
+  contactId      String?
+  propertyId     String?
+  assigneeId     String?
+  budgetMin      Decimal?  @db.Decimal(16,2)
+  budgetMax      Decimal?  @db.Decimal(16,2)
+  currency       String    @default("BAM")
+  nextAction     String?
+  nextActionAt   DateTime?
+  firstResponseAt DateTime?
+  lostReason     String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  contact        Contact?  @relation(fields: [contactId], references: [id])
+  property       Property? @relation(fields: [propertyId], references: [id])
+  assignee       User?     @relation("LeadAssignee", fields: [assigneeId], references: [id])
+  activities     Activity[]
+  tasks          Task[]
+  @@unique([source, sourceExternalId])
+  @@index([stage, assigneeId, createdAt])
+  @@index([nextActionAt])
+}
+
+model Activity {
+  id          String   @id @default(cuid())
+  kind        String
+  direction   String?
+  subject     String?
+  summary     String?
+  occurredAt  DateTime @default(now())
+  contactId   String?
+  propertyId  String?
+  leadId      String?
+  actorId     String?
+  providerRef String?
+  metadata    Json?
+  contact     Contact? @relation(fields: [contactId], references: [id])
+  property    Property? @relation(fields: [propertyId], references: [id])
+  lead        Lead?    @relation(fields: [leadId], references: [id])
+  actor       User?    @relation(fields: [actorId], references: [id])
+  @@index([contactId, occurredAt])
+  @@index([leadId, occurredAt])
+}
+
+model Task {
+  id          String       @id @default(cuid())
+  title       String
+  description String?
+  status      TaskStatus   @default(OPEN)
+  priority    TaskPriority @default(NORMAL)
+  dueAt       DateTime?
+  contactId   String?
+  leadId      String?
+  assigneeId  String?
+  creatorId   String?
+  completedAt DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  assignee    User?        @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  creator     User?        @relation("TaskCreator", fields: [creatorId], references: [id])
+  lead        Lead?        @relation(fields: [leadId], references: [id])
+  @@index([assigneeId, status, dueAt])
+}
+
+model Viewing {
+  id          String        @id @default(cuid())
+  propertyId  String
+  contactId   String
+  agentId     String
+  requestedAt DateTime      @default(now())
+  scheduledAt DateTime?
+  durationMin Int?
+  status      ViewingStatus @default(REQUESTED)
+  outcome     String?
+  feedback    String?
+  nextAction  String?
+  property    Property      @relation(fields: [propertyId], references: [id])
+  contact     Contact       @relation(fields: [contactId], references: [id])
+  agent       User          @relation(fields: [agentId], references: [id])
+  createdAt   DateTime      @default(now())
+  @@index([agentId, scheduledAt])
+}
+
+model Offer {
+  id          String      @id @default(cuid())
+  propertyId  String
+  contactId   String
+  amount      Decimal     @db.Decimal(16,2)
+  currency    String      @default("BAM")
+  conditions  String?
+  validUntil  DateTime?
+  status      OfferStatus @default(RECEIVED)
+  parentOfferId String?
+  createdAt   DateTime    @default(now())
+  property    Property    @relation(fields: [propertyId], references: [id])
+  contact     Contact     @relation(fields: [contactId], references: [id])
+  @@index([propertyId, createdAt])
+}
+
+model Transaction {
+  id             String            @id @default(cuid())
+  reference      String            @unique
+  propertyId     String
+  buyerContactId String
+  sellerContactId String?
+  status         TransactionStatus @default(OPEN)
+  agreedPrice    Decimal?          @db.Decimal(16,2)
+  currency       String            @default("BAM")
+  expectedClose  DateTime?
+  closedAt       DateTime?
+  property       Property          @relation(fields: [propertyId], references: [id])
+  buyer          Contact           @relation("BuyerTransactionContact", fields: [buyerContactId], references: [id])
+  seller         Contact?          @relation("SellerTransactionContact", fields: [sellerContactId], references: [id])
+  handover       Handover?
+  documents      DocumentRecord[]
+  commission     CommissionRecord?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+}
+
+model Handover {
+  id             String   @id @default(cuid())
+  transactionId  String   @unique
+  scheduledAt    DateTime?
+  completedAt    DateTime?
+  keysCount      Int?
+  meterReadings  Json?
+  conditionNotes String?
+  photoAssetIds  String[]
+  signedBy       Json?
+  transaction    Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+}
+
+model DocumentRecord {
+  id            String         @id @default(cuid())
+  title         String
+  category      String
+  status        DocumentStatus @default(RECEIVED)
+  storageKey    String
+  checksum      String
+  mimeType      String
+  sizeBytes     BigInt
+  contactId     String?
+  propertyId    String?
+  mandateId     String?
+  transactionId String?
+  retentionUntil DateTime?
+  restricted    Boolean        @default(false)
+  createdAt     DateTime       @default(now())
+  contact       Contact?       @relation(fields: [contactId], references: [id])
+  property      Property?      @relation(fields: [propertyId], references: [id])
+  mandate       Mandate?       @relation(fields: [mandateId], references: [id])
+  transaction   Transaction?  @relation(fields: [transactionId], references: [id])
+  @@index([category, status])
+}
+
+model AMLCase {
+  id          String   @id @default(cuid())
+  contactId   String
+  status      String
+  riskLevel   String?
+  reviewerId  String?
+  reviewedAt  DateTime?
+  evidenceRefs Json?
+  notes       String?
+  contact     Contact  @relation(fields: [contactId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model MediaAsset {
+  id            String   @id @default(cuid())
+  propertyId    String
+  storageKey    String
+  originalName  String
+  mimeType      String
+  sizeBytes     BigInt
+  checksum      String
+  assetKind     String
+  isOriginal    Boolean  @default(true)
+  sourceAssetId String?
+  provider      String?
+  operation     String?
+  disclosure    String?
+  rightsStatus  String?
+  approvedAt    DateTime?
+  createdAt     DateTime @default(now())
+  property      Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  sourceAsset   MediaAsset? @relation("MediaLineage", fields: [sourceAssetId], references: [id])
+  derivatives   MediaAsset[] @relation("MediaLineage")
+  @@index([propertyId, createdAt])
+}
+
+model Publication {
+  id              String            @id @default(cuid())
+  propertyId      String
+  provider        String
+  status          PublicationStatus @default(DRAFT)
+  externalId      String?
+  externalUrl     String?
+  payloadHash     String?
+  approvalVersion Int?
+  lastSyncedAt    DateTime?
+  lastError       String?
+  attempts        Int               @default(0)
+  property        Property          @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  @@unique([propertyId, provider])
+  @@index([provider, status])
+}
+
+model IntegrationConnection {
+  id           String            @id @default(cuid())
+  provider     String            @unique
+  status       IntegrationStatus @default(NOT_RESEARCHED)
+  secretRef    String?
+  capabilities String[]
+  lastHealthAt DateTime?
+  lastError    String?
+  enabledAt    DateTime?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  events       IntegrationEvent[]
+}
+
+model IntegrationEvent {
+  id           String   @id @default(cuid())
+  connectionId String
+  externalId   String?
+  idempotencyKey String @unique
+  eventType    String
+  status       String
+  attempts     Int      @default(0)
+  payloadRef   String?
+  errorCode    String?
+  createdAt    DateTime @default(now())
+  processedAt  DateTime?
+  connection   IntegrationConnection @relation(fields: [connectionId], references: [id])
+  @@index([connectionId, status, createdAt])
+}
+
+model Approval {
+  id          String         @id @default(cuid())
+  subjectType String
+  subjectId   String
+  version     Int
+  status      ApprovalStatus @default(PENDING)
+  requestedBy String
+  actorId     String?
+  reason      String?
+  createdAt   DateTime       @default(now())
+  decidedAt   DateTime?
+  actor       User?          @relation("ApprovalActor", fields: [actorId], references: [id])
+  @@index([subjectType, subjectId, status])
+}
+
+model AuditEvent {
+  id          String   @id @default(cuid())
+  actorId     String?
+  action      String
+  subjectType String
+  subjectId   String
+  before      Json?
+  after       Json?
+  ipHash      String?
+  createdAt   DateTime @default(now())
+  actor       User?    @relation(fields: [actorId], references: [id])
+  @@index([subjectType, subjectId, createdAt])
+}
+
+model CommissionPolicy {
+  id          String   @id @default(cuid())
+  name        String
+  ordinaryPct Decimal  @db.Decimal(5,2)
+  exclusivePct Decimal @db.Decimal(5,2)
+  vatPct      Decimal  @db.Decimal(5,2)
+  effectiveFrom DateTime
+  effectiveTo DateTime?
+  approvedBy  String?
+  createdAt   DateTime @default(now())
+}
+
+model CommissionRecord {
+  id            String   @id @default(cuid())
+  transactionId String   @unique
+  policyId      String
+  baseAmount    Decimal  @db.Decimal(16,2)
+  ratePct       Decimal  @db.Decimal(5,2)
+  vatPct        Decimal  @db.Decimal(5,2)
+  netAmount     Decimal  @db.Decimal(16,2)
+  vatAmount     Decimal  @db.Decimal(16,2)
+  grossAmount   Decimal  @db.Decimal(16,2)
+  invoiceRef    String?
+  paidAt        DateTime?
+  transaction   Transaction @relation(fields: [transactionId], references: [id])
+  createdAt     DateTime @default(now())
+}
+
+model Message {
+  id          String   @id @default(cuid())
+  contactId   String
+  channel     String
+  direction   String
+  providerId  String?
+  subject     String?
+  bodySummary String?
+  consentChecked Boolean @default(false)
+  deliveryStatus String?
+  sentAt      DateTime?
+  contact     Contact  @relation(fields: [contactId], references: [id])
+  createdAt   DateTime @default(now())
+  @@index([contactId, createdAt])
+}
+
+model Campaign {
+  id          String   @id @default(cuid())
+  name        String
+  channel     String
+  status      String
+  budget      Decimal? @db.Decimal(16,2)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  approvedBy  String?
+  metrics     Json?
+  createdAt   DateTime @default(now())
+}
+
+model SavedSearch {
+  id          String   @id @default(cuid())
+  contactId   String
+  name        String
+  criteria    Json
+  isActive    Boolean  @default(true)
+  lastRunAt   DateTime?
+  contact     Contact  @relation(fields: [contactId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
