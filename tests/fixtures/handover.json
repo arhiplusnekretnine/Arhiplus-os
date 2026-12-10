@@ -1,0 +1,9 @@
+{
+  "handover_id": "HANDOVER-DEMO-001",
+  "case_ref": "CASE-DEMO-001",
+  "status": "prepared",
+  "commission_payment_status": "unknown",
+  "keys_count": 0,
+  "meter_readings": [],
+  "photo_refs": []
+}
