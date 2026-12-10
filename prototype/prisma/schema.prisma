@@ -50,6 +50,7 @@ model Contact {
  channels ContactChannel[]
  organizations ContactOrganization[]
  ownedProperties PropertyOwner[]
+ mandates Mandate[]
  leads Lead[]
  requirements BuyerRequirement[]
  activities Activity[]
