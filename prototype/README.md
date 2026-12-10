@@ -31,3 +31,5 @@ Foto/video modul u glavnom prototipu je samo prikaz radnog toka; napredna AI obr
 ## Build status
 
 This branch includes automated Prisma schema validation and Next.js production build checks on pushes. Production activation is blocked until a dedicated database URL and authentication secrets are configured; the existing Arhiplus Neon project is intentionally left untouched.
+
+Vercel project is configured to build this Next.js application from the `prototype/` root.
