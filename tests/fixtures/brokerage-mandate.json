@@ -1,0 +1,13 @@
+{
+  "id": "MANDATE-DEMO-001",
+  "property_id": "PROPERTY-DEMO-001",
+  "owner_contact_ids": [
+    "CONTACT-DEMO-001"
+  ],
+  "mandate_type": "ordinary",
+  "start_date": "2026-01-15",
+  "status": "draft",
+  "commission_rate_percent": 3,
+  "commission_vat_applicable": true,
+  "commission_policy_reference": "ARHIPLUS-CURRENT-3PCT"
+}
