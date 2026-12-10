@@ -78,3 +78,11 @@ This repository is currently **public**. Keep it limited to generic source code 
 
 ## Next practical action
 On the Windows PC, verify WSL2 and Docker Desktop, then run the isolated pilot described in docs/LOCAL-SETUP-WINDOWS.md. Do not connect email, WhatsApp, portals, the existing Arhiplus application, Neon, or S3 until each integration is separately approved.
+
+
+## Novi razvojni dokumenti
+- [Globalno istraživanje portala, CRM-ova i medijskih alata](docs/GLOBAL-PLATFORM-RESEARCH.md)
+- [Potpuna CRM specifikacija](docs/CRM-FULL-SPEC.md)
+- [Registar konektora i status pristupa](docs/CONNECTOR-REGISTER.md)
+- [Integracijska arhitektura i priprema](docs/INTEGRATION-ADAPTERS.md)
+- [Stanje implementacije i blokade](docs/BUILD-STATUS.md)
