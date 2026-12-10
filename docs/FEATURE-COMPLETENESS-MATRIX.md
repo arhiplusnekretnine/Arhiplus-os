@@ -37,23 +37,10 @@ This is the traceability register for capabilities requested for Arhiplus. A req
 | Property portal | Public search and detail pages with approved facts/media | Specified; not built |
 | Client portal | Optional controlled access to own case/documents/status | Deferred until core roles and security pass |
 
-## 3. Project bureau
-
-| Capability | Required behaviour | Current status / gate |
-|---|---|---|
-| Bureau leads | Enquiry, client, project type, source, assignment | Specified |
-| Project register | Site, parcel, municipality, project type, scope, contract, responsible staff | Schema + spec |
-| Project phases | Brief, survey/input, concept, main design, review, approvals, supervision, handover | Specified |
-| Deliverables/revisions | Versioned drawings, documents, comments, issue date and approver | Specified; workflow pending |
-| Authority submissions | Authority, submission date, reference, response, conditions, deadline | Specified |
-| Collaborators | Architect, engineer, surveyor, consultants, contractor | Specified |
-| Time/cost tracking | Staff hours, external costs, budget, invoice and payment status | Specified; ERP proof-of-fit required |
-| Project archive | Final deliverables, approvals, correspondence and handover | Paperless evaluation pending |
-
 ## 4. Documents, compliance and records
 
 - Preserve original uploads; link OCR text and derived files to originals.
-- Classify agency, bureau, corporate, finance, HR and restricted AML/KYC records.
+- Classify agency, corporate, finance, HR and restricted AML/KYC records.
 - Suggest type, date, correspondent, tags and related record; staff confirms every restricted classification/link.
 - Track version, checksum, retention category, legal hold, export history and approved deletion.
 - Prepare contract and AML/KYC checklists from approved templates; do not claim legal completeness.
@@ -101,11 +88,11 @@ Status: AI prompt rules and workflow specs documented; no production AI connecti
 
 ## 8. Finance and management
 
-- Track agency commission pipeline separately from bureau project fees.
+- Track agency commission pipeline and operating expenses.
 - Track invoices, expenses, receivables, payments, due dates, tax/accounting references and approval.
 - Commission uses policy effective on transaction date and management-approved contract terms; current policy is 3% + PDV for ordinary and exclusive brokerage.
 - Agency dashboards: leads, source conversion, active mandates, listings, listing age, viewings, offers, sales, commission pipeline and overdue work.
-- Bureau dashboards: project stage, deadlines, deliverables, hours, budget/cost, consultants, invoices, payment status and risks.
+- Management dashboards: lead conversion, listings, viewings, offers, transactions, commissions, costs and overdue work.
 - Bank reconciliation and statutory accounting require a selected accounting system and local accountant review.
 - Owner reports exclude buyer identities and internal notes.
 
@@ -115,7 +102,7 @@ Status: reports specified; accounting product and local tax setup not selected.
 
 - No public self-registration. Management provisions accounts and roles.
 - Individual accounts, MFA, least privilege, default deny, separate admin and daily-use accounts.
-- Separate agency and bureau permissions; restrict AML/KYC, identity, HR and finance records.
+- Separate role permissions; restrict AML/KYC, identity, HR and finance records.
 - Log permission changes, exports and restricted-document access where supported.
 - Encrypted off-host backup, restore tests, patching, monitoring, incident response and offboarding.
 - Client access remains optional and disabled until isolation tests pass.
