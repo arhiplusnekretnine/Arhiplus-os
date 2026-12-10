@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arhiplus.example/schemas/integration-event.schema.json",
+  "title": "Arhiplus Integration Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "event_type", "schema_version", "source_system", "source_record_id", "occurred_at", "idempotency_key", "status"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 8},
+    "event_type": {"type": "string", "minLength": 3},
+    "schema_version": {"type": "integer", "minimum": 1},
+    "source_system": {"type": "string", "minLength": 2},
+    "source_record_id": {"type": "string", "minLength": 1},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "actor_id": {"type": ["string", "null"]},
+    "correlation_id": {"type": ["string", "null"]},
+    "idempotency_key": {"type": "string", "minLength": 8},
+    "status": {"enum": ["pending", "processing", "completed", "failed", "dead_letter", "cancelled"]},
+    "attempt_count": {"type": "integer", "minimum": 0, "default": 0},
+    "payload_ref": {"type": ["string", "null"], "description": "Reference to a permission-controlled record; avoid embedding sensitive documents or identity data."},
+    "last_error_code": {"type": ["string", "null"]}
+  }
+}
