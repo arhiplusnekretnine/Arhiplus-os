@@ -70,12 +70,10 @@ model User {
  assignedLeads Lead[] @relation("LeadAssignee")
  tasks Task[] @relation("TaskAssignee")
  activities Activity[]
- communications CommunicationLog[]
- publications PortalPublication[]
- marketingAssets MarketingAsset[]
- priceHistory PropertyPriceHistory[]
- checklist DocumentChecklist[]
- handovers HandoverRecord[]
+ communications CommunicationLog[] @relation("CommunicationActor")
+ campaigns MarketingCampaign[] @relation("CampaignCreator")
+ priceChanges PropertyPriceHistory[]
+ auditLogs AuditLog[]
 }
 model Organization {
  id String @id @default(cuid())
@@ -112,6 +110,9 @@ model Contact {
  documents DocumentRecord[]
  viewings Viewing[]
  offers Offer[]
+ communications CommunicationLog[]
+ checklist DocumentChecklist[]
+ handovers HandoverRecord[]
 }
 model ContactChannel {
  id String @id @default(cuid())
@@ -165,6 +166,11 @@ model Property {
  viewings Viewing[]
  offers Offer[]
  activities Activity[]
+ publications PortalPublication[]
+ marketingAssets MarketingAsset[]
+ priceHistory PropertyPriceHistory[]
+ checklist DocumentChecklist[]
+ handovers HandoverRecord[]
 }
 model PropertyOwner {
  propertyId String
