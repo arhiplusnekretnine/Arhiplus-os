@@ -14,7 +14,7 @@ This roadmap defines deliverables and exit criteria. A phase is not complete mer
 - [x] Add GitHub Actions validation for JSON schemas, YAML, shell syntax and Docker Compose configuration.
 - [x] Add Paperless-ngx and Activepieces local Docker Compose configurations with private environment templates.
 - [x] Add local secret generation, start, status and stop scripts.
-- [x] Define property, buyer, viewing, offer, handover and bureau-project schemas plus workflow and role specifications.
+- [x] Define property, buyer, viewing, offer, handover and agency-project schemas plus workflow and role specifications.
 - [x] Add complete feature matrix, AI assistant specification, unified data-flow design and implementation backlog.
 - [ ] Validate Compose files and run all modules on the Windows workstation.
 - [ ] Start the dashboard on the Windows PC and confirm it loads.
@@ -52,18 +52,16 @@ This roadmap defines deliverables and exit criteria. A phase is not complete mer
 
 **Exit:** reliable, observable, reversible automation; no unsupervised external commitments.
 
-## Phase 4 — Arhiplus-specific workflows
-- [x] Define property, buyer requirement, viewing, offer, handover and bureau-project JSON schemas.
-- [x] Specify agency and bureau workflows, roles, document taxonomy, AI controls and report templates.
-- [ ] Implement property intake and verified-facts register in the selected CRM/custom module.
-- [ ] Buyer requirement capture and exact/partial matching.
-- [ ] Viewing request and manual confirmation workflow.
-- [ ] Offers, counteroffers, and negotiation history.
-- [ ] Owner reporting with privacy filtering and approval.
-- [ ] Sale, handover, commission, and archive checklist.
-- [ ] Project-bureau projects, phases, deliverables, costs, and deadlines.
+## Phase 4 — Agency workflows
+- [ ] Implement property intake and verified-facts register.
+- [ ] Implement owner onboarding, brokerage mandate, document checklist and expiry reminders.
+- [ ] Implement buyer requirements and explainable matching.
+- [ ] Implement viewing request and manual confirmation.
+- [ ] Implement append-only offers/counteroffers and approvals.
+- [ ] Implement transaction, handover, commission and archive checklist.
+- [ ] Build owner-report drafts with privacy filtering.
 
-**Exit:** all workflows pass scripted tests using fictional data.
+**Exit:** fictional owner-to-sale and buyer-to-viewing journeys pass.
 
 ## Phase 5 — Communication and publishing
 - [ ] Assess official email integration.
