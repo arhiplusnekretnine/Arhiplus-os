@@ -17,3 +17,10 @@ GitHub prikaz izvornog HTML-a ne izvršava aplikaciju. Za javni klikabilni previ
 - Responzivni prikaz za telefon i desktop.
 
 Svi podaci su izmišljeni. Prototip nije povezan s bazom, CRM-om, dokumentima niti stvarnim klijentima.
+
+
+## Novi CRM demo
+
+[Otvori interaktivni CRM demo](crm-demo.html). Demo omogućava lokalno dodavanje, izmjenu, pretragu i brisanje osnovnih zapisa u modulima: nekretnine, kontakti, upiti, zahtjevi kupaca, nalozi, obilasci, ponude, dokumenti, zadaci i marketing. Podaci ostaju u localStorage tog browsera. To nije produkcijska baza niti sigurna aplikacija. Ne unositi stvarne podatke.
+
+Foto/video modul u glavnom prototipu je samo prikaz radnog toka; napredna AI obrada, 3D/360 i montaža videa nisu implementirani.
