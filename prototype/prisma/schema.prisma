@@ -70,6 +70,12 @@ model User {
  assignedLeads Lead[] @relation("LeadAssignee")
  tasks Task[] @relation("TaskAssignee")
  activities Activity[]
+ communications CommunicationLog[]
+ publications PortalPublication[]
+ marketingAssets MarketingAsset[]
+ priceHistory PropertyPriceHistory[]
+ checklist DocumentChecklist[]
+ handovers HandoverRecord[]
 }
 model Organization {
  id String @id @default(cuid())
@@ -202,6 +208,7 @@ model Lead {
  assignee User? @relation("LeadAssignee",fields:[assigneeId],references:[id])
  activities Activity[]
  tasks Task[]
+ communications CommunicationLog[]
  @@index([stage,assigneeId,createdAt])
 }
 model BuyerRequirement {
@@ -300,6 +307,8 @@ model Mandate {
  signedAt DateTime?
  status String @default("DRAFT")
  documents DocumentRecord[]
+ checklist DocumentChecklist[]
+ commission CommissionRecord[]
  contact Contact @relation(fields:[contactId],references:[id])
  property Property @relation(fields:[propertyId],references:[id])
 }
@@ -328,4 +337,147 @@ model Offer {
  createdAt DateTime @default(now())
  property Property @relation(fields:[propertyId],references:[id])
  contact Contact @relation(fields:[contactId],references:[id])
+}
+
+model CommunicationLog {
+ id String @id @default(cuid())
+ channel String
+ direction String
+ subject String?
+ body String?
+ status String @default("LOGGED")
+ providerRef String?
+ contactId String?
+ leadId String?
+ actorId String?
+ createdAt DateTime @default(now())
+ contact Contact? @relation(fields:[contactId],references:[id])
+ lead Lead? @relation(fields:[leadId],references:[id])
+ actor User? @relation("CommunicationActor",fields:[actorId],references:[id])
+ @@index([contactId,createdAt])
+ @@index([leadId,createdAt])
+}
+model PortalConnection {
+ id String @id @default(cuid())
+ provider String
+ name String
+ active Boolean @default(false)
+ credentialRef String?
+ createdAt DateTime @default(now())
+ publications PortalPublication[]
+ @@unique([provider])
+}
+model PortalPublication {
+ id String @id @default(cuid())
+ propertyId String
+ portalConnectionId String
+ status String @default("DRAFT")
+ externalId String?
+ publicUrl String?
+ lastPublishedAt DateTime?
+ errorMessage String?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ property Property @relation(fields:[propertyId],references:[id],onDelete:Cascade)
+ portal PortalConnection @relation(fields:[portalConnectionId],references:[id])
+ @@unique([propertyId,portalConnectionId])
+}
+model MarketingCampaign {
+ id String @id @default(cuid())
+ name String
+ channel String
+ objective String?
+ status String @default("DRAFT")
+ plannedAt DateTime?
+ startedAt DateTime?
+ completedAt DateTime?
+ budget Decimal? @db.Decimal(14,2)
+ createdById String
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ creator User @relation("CampaignCreator",fields:[createdById],references:[id])
+ assets MarketingAsset[]
+}
+model MarketingAsset {
+ id String @id @default(cuid())
+ campaignId String?
+ propertyId String?
+ channel String
+ format String
+ title String?
+ caption String?
+ mediaKey String?
+ status String @default("DRAFT")
+ scheduledAt DateTime?
+ publishedAt DateTime?
+ aiEdited Boolean @default(false)
+ disclosure String?
+ createdAt DateTime @default(now())
+ campaign MarketingCampaign? @relation(fields:[campaignId],references:[id],onDelete:SetNull)
+ property Property? @relation(fields:[propertyId],references:[id],onDelete:SetNull)
+}
+model PropertyPriceHistory {
+ id String @id @default(cuid())
+ propertyId String
+ oldPrice Decimal? @db.Decimal(16,2)
+ newPrice Decimal @db.Decimal(16,2)
+ reason String?
+ actorId String?
+ changedAt DateTime @default(now())
+ property Property @relation(fields:[propertyId],references:[id],onDelete:Cascade)
+ actor User? @relation(fields:[actorId],references:[id])
+}
+model DocumentChecklist {
+ id String @id @default(cuid())
+ title String
+ category String
+ required Boolean @default(true)
+ status String @default("MISSING")
+ dueAt DateTime?
+ notes String?
+ contactId String?
+ propertyId String?
+ mandateId String?
+ createdAt DateTime @default(now())
+ contact Contact? @relation(fields:[contactId],references:[id])
+ property Property? @relation(fields:[propertyId],references:[id])
+ mandate Mandate? @relation(fields:[mandateId],references:[id])
+}
+model CommissionRecord {
+ id String @id @default(cuid())
+ mandateId String
+ baseAmount Decimal @db.Decimal(16,2)
+ commissionPct Decimal @default(3) @db.Decimal(5,2)
+ vatPct Decimal @default(17) @db.Decimal(5,2)
+ commissionAmount Decimal @db.Decimal(16,2)
+ vatAmount Decimal @db.Decimal(16,2)
+ totalAmount Decimal @db.Decimal(16,2)
+ status String @default("EXPECTED")
+ dueAt DateTime?
+ paidAt DateTime?
+ createdAt DateTime @default(now())
+ mandate Mandate @relation(fields:[mandateId],references:[id])
+}
+model HandoverRecord {
+ id String @id @default(cuid())
+ propertyId String
+ contactId String
+ protocolNumber String?
+ handoverAt DateTime
+ status String @default("PLANNED")
+ notes String?
+ createdAt DateTime @default(now())
+ property Property @relation(fields:[propertyId],references:[id])
+ contact Contact @relation(fields:[contactId],references:[id])
+}
+model AuditLog {
+ id String @id @default(cuid())
+ actorId String?
+ action String
+ entityType String
+ entityId String
+ metadata Json?
+ createdAt DateTime @default(now())
+ actor User? @relation(fields:[actorId],references:[id])
+ @@index([entityType,entityId,createdAt])
 }
