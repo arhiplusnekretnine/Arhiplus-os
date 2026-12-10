@@ -1,0 +1,29 @@
+name: Arhiplus app validation
+on:
+  push:
+    branches: [rebuild/relational-crm-core]
+  pull_request:
+    branches: [main]
+    paths:
+      - "prototype/**"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: prototype
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: prototype/package-lock.json
+      - run: npm install
+      - run: npx prisma validate
+        env:
+          DATABASE_URL: postgresql://placeholder:placeholder@localhost:5432/arhiplus
+      - run: npm run build
+        env:
+          DATABASE_URL: postgresql://placeholder:placeholder@localhost:5432/arhiplus
+          AUTH_SECRET: ci-only-secret-not-used-for-deploy-build-1234567890
