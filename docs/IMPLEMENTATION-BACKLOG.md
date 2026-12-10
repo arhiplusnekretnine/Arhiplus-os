@@ -15,7 +15,7 @@ This backlog turns requirements into buildable work. Documentation is not workin
 Exit: pilot services start, health checks pass, fictional data only, no default credentials.
 
 ## P1 — CRM proof of fit
-- [ ] Create management, agent, marketing, finance and bureau test users.
+- [ ] Create management, agent, marketing and finance test users.
 - [ ] Configure enquiry sources and lead lifecycle.
 - [ ] Map person/organization, owner/buyer roles, duplicate suggestions and activity history.
 - [ ] Add follow-up tasks, reminders and overdue views.
@@ -36,15 +36,11 @@ Exit: fictional enquiry → qualification → assigned follow-up works with role
 
 Exit: fictional owner-to-sale and buyer-to-viewing journeys pass.
 
-## P3 — Project bureau
-- [ ] Decide ERPNext/project module proof-of-fit after local install.
-- [ ] Implement project enquiry, scope, offer and contract metadata.
-- [ ] Implement phases, assignments, deadlines, deliverables and revision history.
-- [ ] Implement authority submissions and decision tracking.
-- [ ] Implement consultant, hour, cost, invoice and payment references.
-- [ ] Implement project handover and archive.
+## P3 — Agency workflow completion
+- [ ] Complete property intake, mandates, buyer matching, viewings, offers, transaction and handover.
+- [ ] Add owner reporting and commission calculations with management approval.
 
-Exit: fictional bureau project reaches archive with revision and approval history.
+Exit: fictional owner-to-sale and buyer-to-viewing journeys pass acceptance tests.
 
 ## P4 — Documents and media
 - [ ] Deploy Paperless and test B/H/S Latin OCR using non-personal samples.
