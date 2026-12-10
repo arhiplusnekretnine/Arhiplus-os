@@ -43,6 +43,10 @@ model User {
   viewings       Viewing[]
   amlReviews     AMLCase[]   @relation("AMLReviewer")
   requestedApprovals Approval[] @relation("ApprovalRequester")
+  sessions        UserSession[]
+  mfaFactors      MfaFactor[]
+  accessGrants    RecordAccessGrant[]
+  notifications   Notification[]
 }
 
 model Organization {
@@ -595,4 +599,57 @@ model SavedSearch {
   contact     Contact  @relation(fields: [contactId], references: [id])
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model UserSession {
+  id         String   @id @default(cuid())
+  userId     String
+  tokenHash  String   @unique
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  ipHash     String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, expiresAt])
+}
+
+model MfaFactor {
+  id          String   @id @default(cuid())
+  userId      String
+  kind        String
+  secretRef   String
+  verifiedAt  DateTime?
+  lastUsedAt  DateTime?
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, kind])
+}
+
+model RecordAccessGrant {
+  id         String   @id @default(cuid())
+  userId     String
+  recordType String
+  recordId   String
+  permission String
+  grantedBy  String?
+  expiresAt  DateTime?
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([userId, recordType, recordId, permission])
+  @@index([recordType, recordId])
+}
+
+model Notification {
+  id         String   @id @default(cuid())
+  userId     String
+  kind       String
+  title      String
+  body       String?
+  recordType String?
+  recordId   String?
+  readAt     DateTime?
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, readAt, createdAt])
 }
