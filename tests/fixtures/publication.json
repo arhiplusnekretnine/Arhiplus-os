@@ -1,0 +1,10 @@
+{
+  "id": "PUBLICATION-DEMO-001",
+  "channel": "website",
+  "content_type": "property_listing",
+  "related_property_id": "PROPERTY-DEMO-001",
+  "content_version": 1,
+  "approved_fact_set_version": "FACTS-DEMO-001",
+  "status": "draft",
+  "requires_human_approval": true
+}
