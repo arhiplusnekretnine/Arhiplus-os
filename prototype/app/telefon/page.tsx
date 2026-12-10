@@ -27,7 +27,7 @@ export default function PhoneIntake(){
  <article style={card}><h2 style={h2}>3. Zabilježi razgovor</h2><label style={label}>Bilješke – šta je klijent rekao<textarea style={{...input,minHeight:130,resize:"vertical"}} placeholder="Npr. porodica, dvoje djece, traži trosoban stan, lift obavezan, parking poželjan…" value={f.summary} onChange={e=>set("summary",e.target.value)}/></label><label style={label}>Sljedeći korak<input style={input} value={f.nextAction} onChange={e=>set("nextAction",e.target.value)}/></label><label style={label}>Podsjetnik<input style={input} type="datetime-local" value={f.nextActionAt||""} onChange={e=>set("nextActionAt",e.target.value)}/></label><label style={label}>Prioritet<select style={input} value={f.priority} onChange={e=>set("priority",e.target.value)}><option value="NORMAL">Normalan</option><option value="HIGH">Visok</option><option value="URGENT">Hitno</option></select></label></article>
  </section>
  {message&&<p style={{padding:12,background:done?"#e7f5ed":"#fff0ed",borderRadius:8}}>{message}</p>}
- <button disabled={busy} onClick={save} style={{...saveBtn,opacity:busy?.6:1}}>{busy?"Spremam razgovor…":"Sačuvaj razgovor i kreiraj zadatak →"}</button>
+ <button disabled={busy} onClick={save} style={{...saveBtn,opacity:busy ? 0.6 : 1}}>{busy?"Spremam razgovor…":"Sačuvaj razgovor i kreiraj zadatak →"}</button>
  </main>
 }
 const card:any={background:"#fff",border:"1px solid #e4e9ef",borderRadius:12,padding:16,boxShadow:"0 2px 8px #10203008"};
