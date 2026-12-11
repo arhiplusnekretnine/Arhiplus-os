@@ -129,6 +129,7 @@ model Contact {
  checklist DocumentChecklist[]
  handovers HandoverRecord[]
  workflows DossierWorkflow[]
+ clientUsers User[]
   @@schema("arhiplus_crm")
 }
 model ContactChannel {
