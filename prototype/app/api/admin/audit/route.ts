@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {prisma} from "@/lib/prisma";import {requireUser} from "@/lib/auth";
+export async function GET(){try{const u=await requireUser();if(!["MANAGEMENT","ADMIN"].includes(u.role))throw new Error("Samo uprava može pregledati audit evidenciju.");const rows=await prisma.auditLog.findMany({take:200,include:{actor:true},orderBy:{createdAt:"desc"}});return NextResponse.json(rows.map(x=>({...x,metadata:x.metadata??null})))}catch(e){return NextResponse.json({error:e instanceof Error?e.message:"Greška."},{status:403})}}
