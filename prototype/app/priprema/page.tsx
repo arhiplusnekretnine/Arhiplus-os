@@ -30,7 +30,7 @@ export default function PreparationPage(){
  const tabs=[["documents","Dokumentacija"],["aml","AML / KYC"],["privacy","Lični podaci"],["sales","Plan prodaje"],["contract","Ugovor"]];
  if(error==="UNAUTHORIZED")return <main className="login"><div className="login-card"><h1>Prijava je potrebna</h1><p>Prijavi se u ARHIPLUS OS pa ponovo otvori Pripremu dosjea.</p><a href="/">Povratak na prijavu</a></div></main>;
  return <div className="main" style={{maxWidth:1500,margin:"0 auto"}}>
-  <header className="topbar"><div><div className="eyebrow">ARHIPLUS OS / RAD SA VLASNIKOM</div><h1>Priprema dosjea i prodaje</h1><p>Od prvog dokumenta do spremnog naloga i plana prodaje.</p></div><a className="soft" href="/">← Glavni radni prostor</a></header>
+  <header className="topbar"><div><div className="eyebrow">ARHIPLUS OS / RAD SA VLASNIKOM</div><h1>Priprema dosjea i prodaje</h1><p>Od prvog dokumenta do spremnog naloga i plana prodaje.</p></div><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><a className="primary" href="/priprema/novi">+ Novi predmet – osnovni obrazac</a><a className="soft" href="/">← Glavni radni prostor</a></div></header>
   {error&&<div className="error-banner">{error}</div>}{message&&<div className="success-note">{message}</div>}
   <section className="panel"><div className="panel-head"><div><h2>Odabir predmeta</h2><p>Izaberi vlasnika i nekretninu. Svi koraci ispod vežu se za isti dosje.</p></div><button className="soft" onClick={refresh}>↻ Osvježi</button></div><div className="prep-grid">
    <label>Vlasnik / klijent<select value={contactId} onChange={e=>{setContactId(e.target.value);setMandateId("")}}><option value="">Odaberi klijenta</option>{contacts.map(c=><option key={c.id} value={c.id}>{c.displayName}</option>)}</select></label>
