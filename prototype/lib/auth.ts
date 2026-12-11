@@ -8,3 +8,5 @@ export async function requireUser(){const u=await currentUser();if(!u||u.role===
 export async function requireClientUser(){const u=await currentUser();if(!u||u.role!=="CLIENT")throw new Error("UNAUTHORIZED");return u}
 
 export async function requirePermission(permission:string){const u=await requireUser();if(["MANAGEMENT","ADMIN"].includes(u.role))return u;if(!u.permissions?.includes(permission))throw new Error("Nemate dozvolu za ovaj modul.");return u}
+
+export async function requireAnyPermission(...permissions:string[]){const u=await requireUser();if(["MANAGEMENT","ADMIN"].includes(u.role))return u;if(!permissions.some(p=>u.permissions?.includes(p)))throw new Error("Nemate dozvolu za ovaj modul.");return u}
