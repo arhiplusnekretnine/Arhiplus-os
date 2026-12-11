@@ -1,7 +1,7 @@
 import {NextResponse} from "next/server";
 import {z} from "zod";
 import {prisma} from "@/lib/prisma";
-import {requireUser} from "@/lib/auth";
+import {requirePermission} from "@/lib/auth";
 
 const schema=z.object({
  contactId:z.string().optional(),
@@ -18,7 +18,7 @@ const schema=z.object({
 });
 export async function POST(req:Request){
  try{
-  const user=await requireUser(); const d=schema.parse(await req.json());
+  const user=await requirePermission("komunikacija"); const d=schema.parse(await req.json());
   const result=await prisma.$transaction(async tx=>{
    let contactId=d.contactId||null;
    if(!contactId && (d.firstName||d.lastName||d.phone)){
