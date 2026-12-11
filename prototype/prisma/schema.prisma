@@ -75,6 +75,7 @@ model User {
  passwordHash String
  role UserRole @default(AGENT)
  active Boolean @default(true)
+ permissions String[] @default(["nekretnine","klijenti","predmeti","komunikacija","obilasci","termini","zadaci","ponude","rokovi_ugovora","dokumenti","marketing","usklađenost"])
  createdAt DateTime @default(now())
  contactId String?
  clientContact Contact? @relation(fields:[contactId],references:[id])
