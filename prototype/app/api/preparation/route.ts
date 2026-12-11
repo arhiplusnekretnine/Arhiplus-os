@@ -1,7 +1,7 @@
 import {NextResponse} from "next/server";
 import {z} from "zod";
 import {prisma} from "@/lib/prisma";
-import {requireUser} from "@/lib/auth";
+import {requirePermission} from "@/lib/auth";
 
 const schema=z.object({
  id:z.string().optional(),
@@ -16,7 +16,7 @@ const schema=z.object({
 
 export async function GET(req:Request){
  try{
-  await requireUser();
+  await requirePermission("dokumenti");
   const q=new URL(req.url).searchParams;
   const contactId=q.get("contactId"),propertyId=q.get("propertyId"),mandateId=q.get("mandateId");
   const global=q.get("global")==="1";
@@ -33,7 +33,7 @@ export async function GET(req:Request){
 
 export async function POST(req:Request){
  try{
-  const user=await requireUser();
+  const user=await requirePermission("dokumenti");
   const d=schema.parse(await req.json());
   const data={type:d.type,title:d.title,status:d.status||"DRAFT",data:d.data,contactId:d.contactId||null,propertyId:d.propertyId||null,mandateId:d.mandateId||null};
   const row=d.id
