@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma db push && prisma generate && npm run db:seed && next build",
+    "build": "prisma db execute --file prisma/create-schema.sql --schema prisma/schema.prisma && prisma db push && prisma generate && npm run db:seed && next build",
     "start": "next start",
     "postinstall": "prisma generate",
     "db:push": "prisma db push",
