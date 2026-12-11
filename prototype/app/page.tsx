@@ -2,7 +2,8 @@
 import {useEffect,useMemo,useState} from "react";
 type AnyRow=any;
 const nav=[["overview","Pregled"],["phone","Telefon / poziv"],["leads","Leadovi"],["contacts","Klijenti"],["properties","Nekretnine"],["requirements","Potrebe kupaca"],["viewings","Obilasci"],["offers","Ponude"],["mandates","Nalozi"],["preparation","Priprema dosjea"],["compliance","Zakonska usklađenost"],["tasks","Zadaci"],["communication","Komunikacija"],["documents","Dokumenti"],["marketing","Marketing"],["portals","Portali"],["handover","Zaključenje"],["admin","Uprava"]];
-const permissionMap:any={phone:"komunikacija",communication:"komunikacija",contacts:"klijenti",properties:"nekretnine",leads:"predmeti",requirements:"predmeti",viewings:"obilasci",offers:"ponude",mandates:"rokovi_ugovora",preparation:"dokumenti",documents:"dokumenti",compliance:"usklađenost",tasks:"zadaci",marketing:"marketing",portals:"marketing",handover:"predmeti",admin:"uprava"};\nconst money=(v:any)=>v==null?"—":new Intl.NumberFormat("bs-BA",{style:"currency",currency:"BAM",maximumFractionDigits:0}).format(Number(v));
+const permissionMap:any={phone:"komunikacija",communication:"komunikacija",contacts:"klijenti",properties:"nekretnine",leads:"predmeti",requirements:"predmeti",viewings:"obilasci",offers:"ponude",mandates:"rokovi_ugovora",preparation:"dokumenti",documents:"dokumenti",compliance:"usklađenost",tasks:"zadaci",marketing:"marketing",portals:"marketing",handover:"predmeti",admin:"uprava"};
+const money=(v:any)=>v==null?"—":new Intl.NumberFormat("bs-BA",{style:"currency",currency:"BAM",maximumFractionDigits:0}).format(Number(v));
 export default function Home(){
  const [user,setUser]=useState<any>(null),[tab,setTab]=useState("overview"),[data,setData]=useState<any>({}),[error,setError]=useState(""),[busy,setBusy]=useState(false),[selected,setSelected]=useState<any>(null);
  const [email,setEmail]=useState(""),[password,setPassword]=useState("");
