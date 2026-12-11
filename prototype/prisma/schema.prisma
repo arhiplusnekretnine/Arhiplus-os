@@ -1,10 +1,12 @@
 generator client {
   provider = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
 }
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
+  schemas = ["arhiplus_crm"]
 }
 enum UserRole {
   MANAGEMENT
@@ -12,6 +14,7 @@ enum UserRole {
   MARKETING
   FINANCE
   ADMIN
+  @@schema("arhiplus_crm")
 }
 enum LeadStage {
   NEW
@@ -26,6 +29,7 @@ enum LeadStage {
   WON
   LOST
   ARCHIVED
+  @@schema("arhiplus_crm")
 }
 enum PropertyStatus {
   DRAFT
@@ -36,6 +40,7 @@ enum PropertyStatus {
   RENTED
   WITHDRAWN
   ARCHIVED
+  @@schema("arhiplus_crm")
 }
 enum TaskStatus {
   OPEN
@@ -43,6 +48,7 @@ enum TaskStatus {
   WAITING
   DONE
   CANCELLED
+  @@schema("arhiplus_crm")
 }
 enum DocumentStatus {
   MISSING
@@ -51,6 +57,7 @@ enum DocumentStatus {
   APPROVED
   REJECTED
   EXPIRED
+  @@schema("arhiplus_crm")
 }
 enum ViewingStatus {
   REQUESTED
@@ -59,6 +66,7 @@ enum ViewingStatus {
   COMPLETED
   CANCELLED
   NO_SHOW
+  @@schema("arhiplus_crm")
 }
 model User {
  id String @id @default(cuid())
@@ -75,6 +83,7 @@ model User {
  campaigns MarketingCampaign[] @relation("CampaignCreator")
  priceChanges PropertyPriceHistory[]
  auditLogs AuditLog[]
+  @@schema("arhiplus_crm")
 }
 model Organization {
  id String @id @default(cuid())
@@ -82,6 +91,7 @@ model Organization {
  legalName String?
  taxNumber String?
  contacts ContactOrganization[]
+  @@schema("arhiplus_crm")
 }
 model Contact {
  id String @id @default(cuid())
@@ -115,6 +125,7 @@ model Contact {
  checklist DocumentChecklist[]
  handovers HandoverRecord[]
  workflows DossierWorkflow[]
+  @@schema("arhiplus_crm")
 }
 model ContactChannel {
  id String @id @default(cuid())
@@ -126,6 +137,7 @@ model ContactChannel {
  contact Contact @relation(fields:[contactId],references:[id],onDelete:Cascade)
  @@unique([contactId,kind,normalized])
  @@index([normalized])
+  @@schema("arhiplus_crm")
 }
 model ContactOrganization {
  contactId String
@@ -134,6 +146,7 @@ model ContactOrganization {
  contact Contact @relation(fields:[contactId],references:[id],onDelete:Cascade)
  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
  @@id([contactId,organizationId])
+  @@schema("arhiplus_crm")
 }
 model Property {
  id String @id @default(cuid())
@@ -174,6 +187,7 @@ model Property {
  checklist DocumentChecklist[]
  handovers HandoverRecord[]
  workflows DossierWorkflow[]
+  @@schema("arhiplus_crm")
 }
 model PropertyOwner {
  propertyId String
@@ -184,6 +198,7 @@ model PropertyOwner {
  property Property @relation(fields:[propertyId],references:[id],onDelete:Cascade)
  contact Contact @relation(fields:[contactId],references:[id])
  @@id([propertyId,contactId])
+  @@schema("arhiplus_crm")
 }
 model PropertyFact {
  id String @id @default(cuid())
@@ -195,6 +210,7 @@ model PropertyFact {
  verification String @default("UNVERIFIED")
  verifiedAt DateTime?
  property Property @relation(fields:[propertyId],references:[id],onDelete:Cascade)
+  @@schema("arhiplus_crm")
 }
 model Lead {
  id String @id @default(cuid())
@@ -219,6 +235,7 @@ model Lead {
  tasks Task[]
  communications CommunicationLog[]
  @@index([stage,assigneeId,createdAt])
+  @@schema("arhiplus_crm")
 }
 model BuyerRequirement {
  id String @id @default(cuid())
@@ -236,6 +253,7 @@ model BuyerRequirement {
  timing String?
  active Boolean @default(true)
  contact Contact @relation(fields:[contactId],references:[id],onDelete:Cascade)
+  @@schema("arhiplus_crm")
 }
 model Activity {
  id String @id @default(cuid())
@@ -253,6 +271,7 @@ model Activity {
  property Property? @relation(fields:[propertyId],references:[id])
  lead Lead? @relation(fields:[leadId],references:[id])
  actor User? @relation(fields:[actorId],references:[id])
+  @@schema("arhiplus_crm")
 }
 model Task {
  id String @id @default(cuid())
@@ -269,6 +288,7 @@ model Task {
  contact Contact? @relation(fields:[contactId],references:[id])
  lead Lead? @relation(fields:[leadId],references:[id])
  assignee User? @relation("TaskAssignee",fields:[assigneeId],references:[id])
+  @@schema("arhiplus_crm")
 }
 model DocumentRecord {
  id String @id @default(cuid())
@@ -288,6 +308,7 @@ model DocumentRecord {
  contact Contact? @relation(fields:[contactId],references:[id])
  property Property? @relation(fields:[propertyId],references:[id])
  mandate Mandate? @relation(fields:[mandateId],references:[id])
+  @@schema("arhiplus_crm")
 }
 model MediaAsset {
  id String @id @default(cuid())
@@ -301,6 +322,7 @@ model MediaAsset {
  disclosure String?
  createdAt DateTime @default(now())
  property Property @relation(fields:[propertyId],references:[id],onDelete:Cascade)
+  @@schema("arhiplus_crm")
 }
 model Mandate {
  id String @id @default(cuid())
@@ -321,6 +343,7 @@ model Mandate {
  workflows DossierWorkflow[]
  contact Contact @relation(fields:[contactId],references:[id])
  property Property @relation(fields:[propertyId],references:[id])
+  @@schema("arhiplus_crm")
 }
 model Viewing {
  id String @id @default(cuid())
@@ -334,6 +357,7 @@ model Viewing {
  nextAction String?
  property Property @relation(fields:[propertyId],references:[id])
  contact Contact @relation(fields:[contactId],references:[id])
+  @@schema("arhiplus_crm")
 }
 model Offer {
  id String @id @default(cuid())
@@ -347,6 +371,7 @@ model Offer {
  createdAt DateTime @default(now())
  property Property @relation(fields:[propertyId],references:[id])
  contact Contact @relation(fields:[contactId],references:[id])
+  @@schema("arhiplus_crm")
 }
 
 model CommunicationLog {
@@ -366,6 +391,7 @@ model CommunicationLog {
  actor User? @relation("CommunicationActor",fields:[actorId],references:[id])
  @@index([contactId,createdAt])
  @@index([leadId,createdAt])
+  @@schema("arhiplus_crm")
 }
 model PortalConnection {
  id String @id @default(cuid())
@@ -376,6 +402,7 @@ model PortalConnection {
  createdAt DateTime @default(now())
  publications PortalPublication[]
  @@unique([provider])
+  @@schema("arhiplus_crm")
 }
 model PortalPublication {
  id String @id @default(cuid())
@@ -391,6 +418,7 @@ model PortalPublication {
  property Property @relation(fields:[propertyId],references:[id],onDelete:Cascade)
  portal PortalConnection @relation(fields:[portalConnectionId],references:[id])
  @@unique([propertyId,portalConnectionId])
+  @@schema("arhiplus_crm")
 }
 model MarketingCampaign {
  id String @id @default(cuid())
@@ -407,6 +435,7 @@ model MarketingCampaign {
  updatedAt DateTime @updatedAt
  creator User @relation("CampaignCreator",fields:[createdById],references:[id])
  assets MarketingAsset[]
+  @@schema("arhiplus_crm")
 }
 model MarketingAsset {
  id String @id @default(cuid())
@@ -425,6 +454,7 @@ model MarketingAsset {
  createdAt DateTime @default(now())
  campaign MarketingCampaign? @relation(fields:[campaignId],references:[id],onDelete:SetNull)
  property Property? @relation(fields:[propertyId],references:[id],onDelete:SetNull)
+  @@schema("arhiplus_crm")
 }
 model PropertyPriceHistory {
  id String @id @default(cuid())
@@ -436,6 +466,7 @@ model PropertyPriceHistory {
  changedAt DateTime @default(now())
  property Property @relation(fields:[propertyId],references:[id],onDelete:Cascade)
  actor User? @relation(fields:[actorId],references:[id])
+  @@schema("arhiplus_crm")
 }
 model DocumentChecklist {
  id String @id @default(cuid())
@@ -452,6 +483,7 @@ model DocumentChecklist {
  contact Contact? @relation(fields:[contactId],references:[id])
  property Property? @relation(fields:[propertyId],references:[id])
  mandate Mandate? @relation(fields:[mandateId],references:[id])
+  @@schema("arhiplus_crm")
 }
 model CommissionRecord {
  id String @id @default(cuid())
@@ -467,6 +499,7 @@ model CommissionRecord {
  paidAt DateTime?
  createdAt DateTime @default(now())
  mandate Mandate @relation(fields:[mandateId],references:[id])
+  @@schema("arhiplus_crm")
 }
 model HandoverRecord {
  id String @id @default(cuid())
@@ -479,6 +512,7 @@ model HandoverRecord {
  createdAt DateTime @default(now())
  property Property @relation(fields:[propertyId],references:[id])
  contact Contact @relation(fields:[contactId],references:[id])
+  @@schema("arhiplus_crm")
 }
 model AuditLog {
  id String @id @default(cuid())
@@ -490,6 +524,7 @@ model AuditLog {
  createdAt DateTime @default(now())
  actor User? @relation(fields:[actorId],references:[id])
  @@index([entityType,entityId,createdAt])
+  @@schema("arhiplus_crm")
 }
 
 
@@ -510,4 +545,5 @@ model DossierWorkflow {
  @@index([type,contactId])
  @@index([type,propertyId])
  @@index([type,mandateId])
+  @@schema("arhiplus_crm")
 }
