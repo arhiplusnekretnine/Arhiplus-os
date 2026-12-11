@@ -76,6 +76,8 @@ model User {
  role UserRole @default(AGENT)
  active Boolean @default(true)
  createdAt DateTime @default(now())
+ contactId String?
+ clientContact Contact? @relation(fields:[contactId],references:[id])
  assignedLeads Lead[] @relation("LeadAssignee")
  tasks Task[] @relation("TaskAssignee")
  activities Activity[]
