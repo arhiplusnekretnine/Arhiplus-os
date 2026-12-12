@@ -9,7 +9,7 @@ export const maxDuration = 60;
 const MAX_SIZE = 20 * 1024 * 1024;
 const ALLOWED = new Set([
   "image/jpeg", "image/png", "image/webp", "image/avif",
-  "video/mp4", "video/quicktime", "application/pdf"
+  "video/mp4", "video/quicktime"
 ]);
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
