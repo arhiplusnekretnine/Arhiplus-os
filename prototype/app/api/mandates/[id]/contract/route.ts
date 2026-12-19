@@ -70,7 +70,8 @@ ${exclusive ? `<p>Ugovorne strane izričito ugovaraju <b>ISKLJUČIVO POSREDOVANJ
 <div class="warning"><b>STATUS DOKUMENTA: RADNI NACRT ZA PROVJERU.</b> Prije potpisa uprava mora provjeriti identitet i ovlaštenje nalogodavca, registracione podatke posrednika, vlasništvo i podatke o nekretnini, primjenjivost naknade (posebno za zakup), opće uslove poslovanja i sve posebne dogovore. Ovaj dokument ne zamjenjuje pravnu provjeru niti automatski potvrđuje da su ispunjene AML/KYC obaveze.</div>
 <div class="foot">Arhiplus d.o.o. Mostar · Kralja Tvrtka 3, Mostar · Registar posrednika: 133/2023 · arhiplus.nekretnine@gmail.com<br>Broj ugovora: ${esc(m.contractNumber)} · Generisano iz Arhiplus OS</div>
 </main></body></html>`;
-    const actor = await currentUser();\n    await prisma.auditLog.create({data:{actorId:actor?.id || m.agentId,action:"MANDATE_CONTRACT_PRINTED",entityType:"Mandate",entityId:m.id,metadata:{contractNumber:m.contractNumber}}});
+    const actor = await currentUser();
+    await prisma.auditLog.create({data:{actorId:actor?.id || m.agentId,action:"MANDATE_CONTRACT_PRINTED",entityType:"Mandate",entityId:m.id,metadata:{contractNumber:m.contractNumber}}});
     return new NextResponse(html,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}});
   } catch (e) {
     return new NextResponse(e instanceof Error ? e.message : "Greška pri izradi ugovora.",{status:400});
