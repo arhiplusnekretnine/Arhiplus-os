@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/auth";
 
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
 
     const safe = file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "-").slice(-100);
     const key = `documents/${new Date().getUTCFullYear()}/${crypto.randomUUID()}-${safe}`;
-    await client().send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: Buffer.from(await file.arrayBuffer()), ContentType: file.type, ContentLength: file.size, ServerSideEncryption: "AES256" }));
+    await client().send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: Buffer.from(await file.arrayBuffer()), ContentType: file.type, ContentLength: file.size }));
     try {
       const row = await prisma.documentRecord.create({ data: {
         title, category, storageKey: key, mimeType: file.type, sizeBytes: BigInt(file.size),
@@ -51,6 +51,7 @@ export async function POST(req: Request) {
       await prisma.activity.create({ data: { kind: "DOCUMENT_UPLOADED", subject: "Privatno pohranjen dokument: " + title, contactId, propertyId, actorId: user.id } });
       return NextResponse.json({ ...row, sizeBytes: row.sizeBytes?.toString() ?? null }, { status: 201 });
     } catch (dbError) {
+      await client().send(new DeleteObjectCommand({ Bucket: bucket, Key: key })).catch(() => undefined);
       throw dbError;
     }
   } catch (e) {
