@@ -16,7 +16,7 @@ export async function GET() {
       where: { status: "ACTIVE" },
       orderBy: { updatedAt: "desc" },
       take: 100,
-      select: { id: true, reference: true, title: true, propertyType: true, transactionType: true, city: true, locality: true, areaNetM2: true, rooms: true, askingPrice: true, currency: true, publicDescription: true, media: { where: { kind: "IMAGE" }, orderBy: { createdAt: "asc" }, take: 8, select: { originalKey: true, derivativeKey: true } } }
+      select: { id: true, reference: true, title: true, propertyType: true, transactionType: true, city: true, locality: true, areaNetM2: true, rooms: true, askingPrice: true, currency: true, publicDescription: true, media: { where: { kind: { in: ["IMAGE", "PANORAMA"] } }, orderBy: { createdAt: "asc" }, take: 12, select: { kind: true, originalKey: true, derivativeKey: true } } }
     });
     const store = s3();
     const properties = await Promise.all(rows.map(async p => ({
@@ -24,7 +24,7 @@ export async function GET() {
       city: p.city, locality: p.locality, areaNetM2: p.areaNetM2 ? Number(p.areaNetM2) : null,
       rooms: p.rooms ? Number(p.rooms) : null, askingPrice: p.askingPrice ? Number(p.askingPrice) : null,
       currency: p.currency, publicDescription: p.publicDescription,
-      images: store ? await Promise.all(p.media.map(async m => getSignedUrl(store.client, new GetObjectCommand({ Bucket: store.bucket, Key: m.derivativeKey || m.originalKey, ResponseContentDisposition: "inline" }), { expiresIn: 3600 }))) : []
+      images: store ? await Promise.all(p.media.filter(m=>m.kind==="IMAGE").map(async m => getSignedUrl(store.client, new GetObjectCommand({ Bucket: store.bucket, Key: m.derivativeKey || m.originalKey, ResponseContentDisposition: "inline" }), { expiresIn: 3600 }))) : [], panoramas: store ? await Promise.all(p.media.filter(m=>m.kind==="PANORAMA").map(async m => getSignedUrl(store.client, new GetObjectCommand({ Bucket: store.bucket, Key: m.originalKey, ResponseContentDisposition: "inline" }), { expiresIn: 3600 }))) : []
     })));
     return NextResponse.json({ properties }, { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } });
   } catch (e) {
