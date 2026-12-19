@@ -48,3 +48,7 @@ html[data-theme="dark"] .stage,html[data-theme="dark"] .notice{background:#202d3
 .public-inquiry textarea{resize:vertical}
 html[data-theme="dark"] .public-inquiry summary{color:#e8d2a7}
 html[data-theme="dark"] .public-inquiry input,html[data-theme="dark"] .public-inquiry textarea{background:#111c2a;color:#e6edf5;border-color:#34465d}
+
+.privacy-check{display:flex;align-items:flex-start;gap:8px;font-size:10px;line-height:1.5;color:#64748b}
+.privacy-check input{width:auto;margin-top:2px}
+.privacy-check a{color:#9a7a40;text-decoration:underline}
