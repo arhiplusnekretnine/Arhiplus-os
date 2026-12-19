@@ -40,3 +40,11 @@ html[data-theme="dark"] .soft{background:#1d2b3d;color:#e6edf5;border-color:#344
 html[data-theme="dark"] .stage,html[data-theme="dark"] .notice{background:#202d3d;color:#d8e0ea}
 @media(max-width:760px){.public-head{align-items:flex-start;flex-direction:column}.public-filter{grid-template-columns:1fr 1fr}.public-hero{padding-top:35px}}
 @media(max-width:480px){.public-filter{grid-template-columns:1fr}.public-actions{width:100%}.public-actions .primary{font-size:10px}}
+
+.public-inquiry{border-top:1px solid #e8edf2;padding-top:10px;margin-top:4px}
+.public-inquiry summary{cursor:pointer;color:#0b1f3a;font-weight:700;font-size:12px}
+.public-inquiry form{display:grid;gap:8px;margin-top:10px}
+.public-inquiry input,.public-inquiry textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #dfe5ec;border-radius:8px;font:inherit;font-size:12px;background:white;color:#1c2b3e}
+.public-inquiry textarea{resize:vertical}
+html[data-theme="dark"] .public-inquiry summary{color:#e8d2a7}
+html[data-theme="dark"] .public-inquiry input,html[data-theme="dark"] .public-inquiry textarea{background:#111c2a;color:#e6edf5;border-color:#34465d}
