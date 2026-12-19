@@ -14,8 +14,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       where: { id },
       include: {
         contact: { include: { channels: true } },
-        property: { include: { owners: { include: { contact: true } } } },
-        agent: true
+        property: { include: { owners: { include: { contact: true } } } }
       }
     });
     if (!m) return new NextResponse("Nalog nije pronađen.", { status: 404 });
