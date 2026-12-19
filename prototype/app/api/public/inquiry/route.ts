@@ -6,7 +6,7 @@ const schema=z.object({
  name:z.string().trim().min(2).max(120),
  phone:z.string().trim().min(6).max(40),
  email:z.string().trim().email().optional().or(z.literal("")),
- message:z.string().trim().min(5).max(2000),
+ message:z.string().trim().min(5).max(2000),\n privacyAccepted:z.literal(true),
  propertyId:z.string().optional(),
  reference:z.string().optional()
 });
