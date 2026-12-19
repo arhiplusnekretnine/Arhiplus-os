@@ -20,7 +20,7 @@ export async function POST(req:Request){
    let contactId=existing?.id;
    if(!contactId){
     const parts=d.name.split(/\s+/);const firstName=parts.shift()||d.name;const lastName=parts.join(" ")||"-";
-    const created=await tx.contact.create({data:{firstName,lastName,displayName:d.name,contactType:"PERSON",roles:["BUYER"],source:"WEBSITE",channels:{create:[{kind:"PHONE",value:d.phone,normalized:phone,isPrimary:true},...(email?[{kind:"EMAIL",value:d.email,normalized:email,isPrimary:false}]:[])]}}});
+    const created=await tx.contact.create({data:{firstName,lastName,displayName:d.name,contactType:"PERSON",roles:["BUYER"],source:"WEBSITE",channels:{create:[{kind:"PHONE",value:d.phone,normalized:phone,isPrimary:true},...(email?[{kind:"EMAIL",value:d.email || email,normalized:email,isPrimary:false}]:[])]}}});
     contactId=created.id;
    }
    const property=d.propertyId?await tx.property.findFirst({where:{id:d.propertyId,status:"ACTIVE"},select:{id:true,reference:true,title:true}}):null;
