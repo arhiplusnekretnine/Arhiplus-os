@@ -21,7 +21,9 @@ jobs:
       - run: npx prisma validate
         env:
           DATABASE_URL: postgresql://placeholder:placeholder@localhost:5432/arhiplus
+          DIRECT_URL: postgresql://placeholder:placeholder@localhost:5432/arhiplus
       - run: npm run build
         env:
           DATABASE_URL: postgresql://placeholder:placeholder@localhost:5432/arhiplus
           AUTH_SECRET: ci-only-secret-not-used-for-deploy-build-1234567890
+          DIRECT_URL: postgresql://placeholder:placeholder@localhost:5432/arhiplus
