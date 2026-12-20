@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     if (/stan|kuć|kuca|zemlji|poslovn|nekretn|oglas|prodaj|iznajm|iznajmlj/.test(q)) {
       const matches = properties.filter(p => {
         const text = [p.title,p.propertyType,p.transactionType,p.city,p.locality,p.publicDescription].join(" ").toLocaleLowerCase("bs");
-        return q.split(/\\s+/).filter(w=>w.length>3).some(w=>text.includes(w));
+        return q.split(/\s+/).filter(w=>w.length>3).some(w=>text.includes(w));
       }).slice(0,5);
       answer = matches.length ? "Mogu izdvojiti ove trenutno aktivne oglase: " + matches.map(p => p.title + " (" + p.city + (p.askingPrice ? ", " + Number(p.askingPrice).toLocaleString("bs-BA") + " " + p.currency : "") + ")").join("; ") + ". Za detalje i potvrdu dostupnosti kontaktirat će vas agent." : "Trenutno ne mogu pronaći aktivan oglas koji odgovara opisu. Napišite grad, vrstu nekretnine i okvirni budžet pa ćemo proslijediti upit agentu.";
     } else if (/kontakt|telefon|adresa|gdje|gdje ste|lokacija/.test(q)) {
