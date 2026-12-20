@@ -244,6 +244,7 @@ model Lead {
 }
 model BuyerRequirement {
  id String @id @default(cuid())
+ transactionType String @default("SALE")
  contactId String
  title String?
  propertyTypes String[]
